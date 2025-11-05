@@ -1,0 +1,30 @@
+# Apt Engineering Work Platform - Initial Login Credentials
+
+## Default User Accounts
+
+| Username | Password    | Role        | Full Name            | Email                     |
+|----------|-------------|-------------|----------------------|---------------------------|
+| admin    | admin123    | Admin       | System Administrator | admin@aptengineering.com  |
+| manager  | manager123  | Manager     | Project Manager      | manager@aptengineering.com|
+| user     | user123     | User        | Standard User        | user@aptengineering.com   |
+
+## Master Admin Override Password
+- **Password**: AptMaster2024!
+
+## Important Notes
+1. On first login, users will be prompted to change their password
+2. The master admin password can be used to login as any user without knowing their password
+3. New users can register accounts through the registration form
+4. Admin users have access to user management features
+
+## Security Recommendations
+1. Change all default passwords immediately after first login
+2. Consider implementing password hashing for production use
+3. Regularly audit user accounts and permissions
+4. Keep the master admin password secure and change it periodically
+
+## Troubleshooting
+If you experience login issues:
+1. Clear your browser's localStorage and refresh the page
+2. Ensure JavaScript is enabled in your browser
+3. Check the browser console for any error messages

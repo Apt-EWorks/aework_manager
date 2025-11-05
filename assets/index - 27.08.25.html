@@ -1,0 +1,1847 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apt Engineering Work Platform</title>
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: #1a3b5d;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            height: 40px;
+            margin-right: 15px;
+        }
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .module-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .module-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #1a3b5d;
+        }
+        .module-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #1a3b5d;
+        }
+        .module-description {
+            color: #666;
+            line-height: 1.5;
+        }
+        .module-content {
+            display: none;
+        }
+        .module-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .back-button {
+            background: #1a3b5d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-button:hover {
+            background: #152e4a;
+        }
+        .module-loading {
+            padding: 20px;
+            text-align: center;
+        }
+        .module-error {
+            padding: 20px;
+            text-align: center;
+            color: #e74c3c;
+        }
+        .error-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .logo-upload-container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px dashed #ccc;
+        }
+        .logo-upload-instructions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .logo-upload-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .logo-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .logo-primary {
+            background: #0066cc;
+            color: white;
+        }
+        .logo-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        /* Styles for the iframe container */
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 700px; /* Adjust height as needed */
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .module-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* --- Add Import/Export Styles --- */
+        .header-actions {
+            margin-left: auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .menu-button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .menu-button:hover {
+            background: #0055aa;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: none;
+            min-width: 180px;
+        }
+        .dropdown-menu.show {
+            display: block;
+        }
+        .dropdown-item {
+            display: block;
+            width: 100%;
+            padding: 10px 15px;
+            text-align: left;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        .dropdown-item:hover {
+            background-color: #f0f0f0;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            display: none;
+        }
+        .notification.success {
+            background-color: #28a745;
+        }
+        .notification.error {
+            background-color: #dc3545;
+        }
+        /* --- End Import/Export Styles --- */
+        
+        /* Login Modal Styles */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .login-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .login-header h2 {
+            color: #1a3b5d;
+            margin-bottom: 10px;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #555;
+        }
+        .form-group input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a3b5d;
+            box-shadow: 0 0 0 2px rgba(26, 59, 93, 0.2);
+        }
+        .login-btn {
+            background: #1a3b5d;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        .login-btn:hover {
+            background: #152e4a;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 500;
+        }
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #0066cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        .register-link a {
+            color: #1a3b5d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+        }
+        .password-input-container {
+            position: relative;
+        }
+        .password-input-container input {
+            width: 100%;
+            padding-right: 40px;
+        }
+        .admin-override {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #1a3b5d;
+        }
+        .admin-override-toggle {
+            color: #1a3b5d;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .admin-override-fields {
+            margin-top: 10px;
+            display: none;
+        }
+        .admin-override-fields.show {
+            display: block;
+        }
+        .change-password-required {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2001;
+        }
+        
+        /* --- Error Reporting Styles --- */
+        .error-report-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        .error-report-button:hover {
+            background-color: #c0392b;
+            transform: scale(1.1);
+        }
+        .error-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2002;
+            display: none;
+        }
+        .error-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+        .error-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .error-header h2 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        .close-error-modal {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e74c3c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .error-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .error-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .error-form-group label {
+            font-weight: 600;
+            color: #555;
+        }
+        .error-form-group input,
+        .error-form-group select,
+        .error-form-group textarea {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        .error-form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .error-form-group input:focus,
+        .error-form-group select:focus,
+        .error-form-group textarea:focus {
+            outline: none;
+            border-color: #1a3b5d;
+            box-shadow: 0 0 0 2px rgba(26, 59, 93, 0.2);
+        }
+        .error-submit-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        .error-submit-btn:hover {
+            background: #c0392b;
+        }
+        .error-list-container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+        .error-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .error-list-title {
+            font-weight: 600;
+            color: #1a3b5d;
+        }
+        .error-item {
+            background: white;
+            border-radius: 5px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #e74c3c;
+        }
+        .error-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        .error-module {
+            font-weight: 600;
+            color: #1a3b5d;
+        }
+        .error-date {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        .error-category {
+            display: inline-block;
+            background: #e0e0e0;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        .error-description {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .error-status {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-new {
+            color: #e74c3c;
+        }
+        .status-in-progress {
+            color: #f39c12;
+        }
+        .status-resolved {
+            color: #27ae60;
+        }
+        .toggle-error-list {
+            background: transparent;
+            border: none;
+            color: #1a3b5d;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        .screenshot-preview {
+            margin-top: 10px;
+            max-width: 100%;
+            border-radius: 5px;
+            display: none;
+        }
+        .screenshot-capture-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .screenshot-capture-btn:hover {
+            background: #2980b9;
+        }
+        
+        /* --- Admin Error Dashboard Styles --- */
+        .error-dashboard-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2003;
+            display: none;
+        }
+        .error-dashboard-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+        .error-dashboard-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .error-dashboard-header h2 {
+            color: #1a3b5d;
+            margin-bottom: 10px;
+        }
+        .close-dashboard-modal {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #1a3b5d;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dashboard-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .dashboard-filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .dashboard-filter-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .dashboard-filter-group select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .error-dashboard-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .dashboard-error-item {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #e74c3c;
+        }
+        .dashboard-error-item.resolved {
+            border-left-color: #27ae60;
+        }
+        .dashboard-error-item.in-progress {
+            border-left-color: #f39c12;
+        }
+        .dashboard-error-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: flex-start;
+        }
+        .dashboard-error-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1a3b5d;
+            margin-right: 15px;
+        }
+        .dashboard-error-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .dashboard-error-meta span {
+            background: #e0e0e0;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        .dashboard-error-description {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .dashboard-error-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .status-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .status-btn.new {
+            background: #e74c3c;
+            color: white;
+        }
+        .status-btn.in-progress {
+            background: #f39c12;
+            color: white;
+        }
+        .status-btn.resolved {
+            background: #27ae60;
+            color: white;
+        }
+        .error-count-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .admin-error-indicator {
+            position: relative;
+            margin-right: 15px;
+        }
+        .view-errors-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .view-errors-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        /* --- End Admin Error Dashboard Styles --- */
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="login-modal">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Apt Engineering Login</h2>
+                <p>Sign in to access the platform</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="password" placeholder="Enter your password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="admin-override">
+                    <div class="admin-override-toggle" onclick="toggleAdminOverride()">
+                        <i class="fas fa-key"></i> Admin Override
+                    </div>
+                    <div class="admin-override-fields" id="adminOverrideFields">
+                        <div class="form-group">
+                            <label for="adminPassword">Admin Password</label>
+                            <div class="password-input-container">
+                                <input type="password" id="adminPassword" placeholder="Enter admin override password">
+                                <button type="button" class="password-toggle" onclick="togglePassword('adminPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="login-btn" onclick="login()">Sign In</button>
+                
+                <div class="register-link">
+                    <p>Don't have an account? <a href="#" onclick="showRegisterForm()">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="login-modal" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Create Account</h2>
+                <p>Register for a new account</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="regPassword" placeholder="Create a password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('regPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="Your email address">
+                </div>
+                <div class="form-group">
+                    <label for="regRole">Role</label>
+                    <select id="regRole" style="padding: 12px 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+                        <option value="user">Standard User</option>
+                        <option value="manager">Manager</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button class="login-btn" onclick="register()">Create Account</button>
+                
+                <div class="register-link">
+                    <p>Already have an account? <a href="#" onclick="showLoginForm()">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="login-modal" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Change Password</h2>
+                <p>You must change your password to continue</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="currentPassword" placeholder="Enter current password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('currentPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="newPassword" placeholder="Enter new password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('newPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="login-btn" onclick="changePassword()">Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Reporting Modal -->
+    <div id="errorModal" class="error-modal">
+        <div class="error-container">
+            <div class="error-header">
+                <h2>Report an Issue</h2>
+                <button class="close-error-modal" onclick="closeErrorModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="error-form">
+                <div class="error-form-group">
+                    <label for="errorModule">Module</label>
+                    <select id="errorModule" required>
+                        <option value="">Select a module</option>
+                        <option value="project-board">Project Board</option>
+                        <option value="kpi-monitor">KPI Monitor</option>
+                        <option value="payroll-manager">Payroll Manager</option>
+                        <option value="work-manager">Work Manager</option>
+                        <option value="general">General Platform</option>
+                    </select>
+                </div>
+                <div class="error-form-group">
+                    <label for="errorCategory">Category</label>
+                    <select id="errorCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="bug">Bug/Error</option>
+                        <option value="ui-issue">User Interface Issue</option>
+                        <option value="performance">Performance Problem</option>
+                        <option value="feature-request">Feature Request</option>
+                        <option value="security">Security Concern</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="error-form-group">
+                    <label for="errorSeverity">Severity</label>
+                    <select id="errorSeverity" required>
+                        <option value="">Select severity</option>
+                        <option value="low">Low - Minor inconvenience</option>
+                        <option value="medium">Medium - Affects functionality</option>
+                        <option value="high">High - Critical function broken</option>
+                        <option value="critical">Critical - System down/Data loss</option>
+                    </select>
+                </div>
+                <div class="error-form-group">
+                    <label for="errorTitle">Title</label>
+                    <input type="text" id="errorTitle" placeholder="Brief description of the issue" required>
+                </div>
+                <div class="error-form-group">
+                    <label for="errorDescription">Description</label>
+                    <textarea id="errorDescription" placeholder="Please describe the issue in detail. Include steps to reproduce if applicable." required></textarea>
+                </div>
+                <div class="error-form-group">
+                    <label for="errorScreenshot">Screenshot (optional)</label>
+                    <input type="file" id="errorScreenshot" accept="image/*" onchange="previewScreenshot()">
+                    <button type="button" class="screenshot-capture-btn" onclick="captureScreenshot()">
+                        <i class="fas fa-camera"></i> Capture Current Screen
+                    </button>
+                    <img id="screenshotPreview" class="screenshot-preview" alt="Screenshot preview">
+                </div>
+                <button class="error-submit-btn" onclick="submitErrorReport()">Submit Report</button>
+                
+                <button type="button" class="toggle-error-list" onclick="toggleErrorList()">
+                    <i class="fas fa-list"></i> View Previously Reported Issues
+                </button>
+                
+                <div class="error-list-container" id="errorListContainer">
+                    <div class="error-list-header">
+                        <div class="error-list-title">Your Reported Issues</div>
+                        <button class="close-error-modal" onclick="toggleErrorList()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="errorList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Error Dashboard Modal -->
+    <div id="errorDashboardModal" class="error-dashboard-modal">
+        <div class="error-dashboard-container">
+            <div class="error-dashboard-header">
+                <h2>Error Reports Dashboard</h2>
+                <button class="close-dashboard-modal" onclick="closeErrorDashboard()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="dashboard-filters">
+                <div class="dashboard-filter-group">
+                    <label for="filterStatus">Status</label>
+                    <select id="filterStatus" onchange="filterErrorReports()">
+                        <option value="all">All Statuses</option>
+                        <option value="new">New</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                </div>
+                <div class="dashboard-filter-group">
+                    <label for="filterModule">Module</label>
+                    <select id="filterModule" onchange="filterErrorReports()">
+                        <option value="all">All Modules</option>
+                        <option value="project-board">Project Board</option>
+                        <option value="kpi-monitor">KPI Monitor</option>
+                        <option value="payroll-manager">Payroll Manager</option>
+                        <option value="work-manager">Work Manager</option>
+                        <option value="general">General Platform</option>
+                    </select>
+                </div>
+                <div class="dashboard-filter-group">
+                    <label for="filterSeverity">Severity</label>
+                    <select id="filterSeverity" onchange="filterErrorReports()">
+                        <option value="all">All Severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div class="dashboard-filter-group">
+                    <label for="filterUser">Reported By</label>
+                    <select id="filterUser" onchange="filterErrorReports()">
+                        <option value="all">All Users</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="error-dashboard-list" id="errorDashboardList">
+                <!-- Error reports will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Error Report Button -->
+    <button class="error-report-button" id="errorReportButton" onclick="openErrorModal()">
+        <i class="fas fa-bug"></i>
+    </button>
+
+    <div class="app-container" id="mainApp" style="display: none;">
+        <header>
+            <img src="logo/logo.jpg" onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40?text=LOGO';" alt="Apt Engineering Logo" class="logo">
+            <h1>Apt Engineering Work Platform</h1>
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div>
+                    <div id="userName">User</div>
+                    <div id="userRole" style="font-size: 0.8rem; opacity: 0.8;">Role</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+                <button class="logout-btn" onclick="showChangePasswordModal()" style="margin-left: 10px;">
+                    <i class="fas fa-key"></i> Change Password
+                </button>
+                
+                <!-- Admin Error Indicator -->
+                <div class="admin-error-indicator" id="adminErrorIndicator" style="display: none;">
+                    <button class="view-errors-btn" onclick="openErrorDashboard()">
+                        <i class="fas fa-bug"></i> View Errors
+                        <span class="error-count-badge" id="errorCountBadge">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="menu-button" onclick="toggleDropdown('importExportDropdown')">
+                    <i class="fas fa-file-export"></i> Import/Export
+                </button>
+                <div id="importExportDropdown" class="dropdown-menu">
+                    <button class="dropdown-item" onclick="exportData()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="dropdown-item" onclick="document.getElementById('importFile').click()">
+                        <i class="fas fa-upload"></i> Import Data
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(this.files[0])">
+                </div>
+            </div>
+        </header>
+        
+        <div class="logo-upload-container" id="logoUploadContainer">
+            <div class="logo-upload-instructions">
+                <i class="fas fa-info-circle" style="font-size: 24px;"></i>
+                <div>
+                    <p>To display your company logo, please upload an image file or place your logo file at <strong>logo/logo.jpg</strong>.</p>
+                    <p>The recommended size is 120x40 pixels for optimal display.</p>
+                </div>
+            </div>
+            <div class="logo-upload-actions">
+                <input type="file" id="logoUpload" accept="image/*" style="display: none;" onchange="handleLogoUpload(this.files[0])">
+                <button class="logo-btn logo-primary" onclick="document.getElementById('logoUpload').click()">
+                    <i class="fas fa-upload"></i> Upload Logo
+                </button>
+                <button class="logo-btn logo-secondary" onclick="hideLogoUpload()">
+                    <i class="fas fa-times"></i> Dismiss
+                </button>
+            </div>
+        </div>
+        
+        <div id="moduleSelector" class="module-selector">
+            <div class="module-card" data-module="project-board">
+                <div class="module-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h2 class="module-title">Project Board</h2>
+                <p class="module-description">Manage engineering projects, track progress, and assign resources to tasks.</p>
+            </div>
+            
+            <div class="module-card" data-module="kpi-monitor">
+                <div class="module-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="module-title">KPI Monitor</h2>
+                <p class="module-description">Track key performance indicators and generate reports for management.</p>
+            </div>
+            
+            <div class="module-card" data-module="payroll-manager">
+                <div class="module-icon">
+                    <i class="fas fa-money-check-alt"></i>
+                </div>
+                <h2 class="module-title">Payroll Manager</h2>
+                <p class="module-description">Process payroll, manage employee compensation, and generate payslips.</p>
+            </div>
+            
+            <div class="module-card" data-module="work-manager">
+                <div class="module-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h2 class="module-title">Work Manager</h2>
+                <p class="module-description">Assign and track work assignments, monitor workloads, and schedule tasks.</p>
+            </div>
+        </div>
+        
+        <div id="moduleContent" class="module-content">
+            <button class="back-button" onclick="goBackToModules()">
+                <i class="fas fa-arrow-left"></i> Back to Modules
+            </button>
+            
+            <div class="iframe-container">
+                <iframe id="moduleFrame" class="module-iframe" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Element -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let errorReports = [];
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                initializeApp();
+            } else {
+                // Show login modal if not logged in
+                document.getElementById('loginModal').style.display = 'flex';
+            }
+            
+            // Load error reports from localStorage
+            const savedErrors = localStorage.getItem('errorReports');
+            if (savedErrors) {
+                errorReports = JSON.parse(savedErrors);
+            }
+            
+            // Set up module click handlers
+            const moduleCards = document.querySelectorAll('.module-card');
+            moduleCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const moduleName = card.getAttribute('data-module');
+                    loadModule(moduleName);
+                });
+            });
+            
+            // Check if logo exists
+            checkLogoExists();
+        });
+        
+        // Check if logo exists
+        function checkLogoExists() {
+            const logoImg = document.querySelector('.logo');
+            logoImg.onerror = function() {
+                document.getElementById('logoUploadContainer').style.display = 'block';
+            };
+            logoImg.onload = function() {
+                document.getElementById('logoUploadContainer').style.display = 'none';
+            };
+            // Trigger check
+            logoImg.src = logoImg.src;
+        }
+        
+        // Handle logo upload
+        function handleLogoUpload(file) {
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoImg = document.querySelector('.logo');
+                    logoImg.src = e.target.result;
+                    // Save to localStorage
+                    localStorage.setItem('companyLogo', e.target.result);
+                    document.getElementById('logoUploadContainer').style.display = 'none';
+                    showNotification('Logo uploaded successfully!', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Hide logo upload container
+        function hideLogoUpload() {
+            document.getElementById('logoUploadContainer').style.display = 'none';
+        }
+        
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const toggleButton = input.parentElement.querySelector('.password-toggle');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                toggleButton.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                input.type = 'password';
+                toggleButton.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+        
+        // Toggle admin override fields
+        function toggleAdminOverride() {
+            const fields = document.getElementById('adminOverrideFields');
+            fields.classList.toggle('show');
+        }
+        
+        // Show login form
+        function showLoginForm() {
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        // Show register form
+        function showRegisterForm() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'flex';
+        }
+        
+        // Show change password modal
+        function showChangePasswordModal() {
+            document.getElementById('changePasswordModal').style.display = 'flex';
+        }
+        
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const adminPassword = document.getElementById('adminPassword').value;
+            
+            if (!username || !password) {
+                showNotification('Please enter both username and password', 'error');
+                return;
+            }
+            
+            // Check if admin override is being used
+            if (adminPassword) {
+                if (adminPassword !== 'admin123') { // Default admin password
+                    showNotification('Invalid admin password', 'error');
+                    return;
+                }
+                // Admin override successful
+                currentUser = {
+                    username: username,
+                    role: 'admin',
+                    fullName: username,
+                    changePasswordRequired: false
+                };
+            } else {
+                // Normal login - check against stored users
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.username === username && u.password === password);
+                
+                if (!user) {
+                    showNotification('Invalid username or password', 'error');
+                    return;
+                }
+                
+                currentUser = {
+                    username: user.username,
+                    role: user.role,
+                    fullName: user.fullName,
+                    changePasswordRequired: user.changePasswordRequired
+                };
+            }
+            
+            // Save user to localStorage
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Check if password change is required
+            if (currentUser.changePasswordRequired) {
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('changePasswordModal').style.display = 'flex';
+            } else {
+                // Initialize the app
+                initializeApp();
+                document.getElementById('loginModal').style.display = 'none';
+                showNotification('Login successful!', 'success');
+            }
+        }
+        
+        // Register function
+        function register() {
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const fullName = document.getElementById('regFullName').value;
+            const email = document.getElementById('regEmail').value;
+            const role = document.getElementById('regRole').value;
+            
+            if (!username || !password || !fullName || !email) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if username already exists
+            if (users.some(u => u.username === username)) {
+                showNotification('Username already exists', 'error');
+                return;
+            }
+            
+            // Add new user
+            users.push({
+                username,
+                password,
+                fullName,
+                email,
+                role,
+                changePasswordRequired: true
+            });
+            
+            // Save users
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showNotification('Account created successfully! Please log in.', 'success');
+            showLoginForm();
+        }
+        
+        // Change password function
+        function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showNotification('New passwords do not match', 'error');
+                return;
+            }
+            
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.username === currentUser.username);
+            
+            if (userIndex === -1) {
+                showNotification('User not found', 'error');
+                return;
+            }
+            
+            // Verify current password
+            if (users[userIndex].password !== currentPassword) {
+                showNotification('Current password is incorrect', 'error');
+                return;
+            }
+            
+            // Update password
+            users[userIndex].password = newPassword;
+            users[userIndex].changePasswordRequired = false;
+            
+            // Save updated users
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Update current user
+            currentUser.changePasswordRequired = false;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Close modal and initialize app
+            document.getElementById('changePasswordModal').style.display = 'none';
+            initializeApp();
+            
+            showNotification('Password updated successfully!', 'success');
+        }
+        
+        // Logout function
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginModal').style.display = 'flex';
+            
+            // Clear login form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('adminPassword').value = '';
+            
+            showNotification('Logged out successfully', 'success');
+        }
+        
+        // Initialize the app after login
+        function initializeApp() {
+            document.getElementById('mainApp').style.display = 'block';
+            
+            // Set user info
+            document.getElementById('userName').textContent = currentUser.fullName;
+            document.getElementById('userRole').textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+            document.getElementById('userAvatar').textContent = currentUser.fullName.charAt(0).toUpperCase();
+            
+            // Show admin features if user is admin
+            if (currentUser.role === 'admin') {
+                document.getElementById('adminErrorIndicator').style.display = 'block';
+                updateErrorCountBadge();
+            }
+            
+            // Load logo if exists in localStorage
+            const savedLogo = localStorage.getItem('companyLogo');
+            if (savedLogo) {
+                document.querySelector('.logo').src = savedLogo;
+            }
+        }
+        
+        // Load module function
+        function loadModule(moduleName) {
+            // Hide module selector and show module content
+            document.getElementById('moduleSelector').style.display = 'none';
+            document.getElementById('moduleContent').classList.add('active');
+            
+            // Set the iframe source based on the module
+            const moduleFrame = document.getElementById('moduleFrame');
+            
+            // Map module names to their HTML files
+            const moduleMap = {
+                'project-board': 'project-board.html',
+                'kpi-monitor': 'kpi-monitor.html',
+                'payroll-manager': 'apt-payroll-manager.html',
+                'work-manager': 'apt-work-manager.html'
+            };
+            
+            const moduleFile = moduleMap[moduleName];
+            
+            if (moduleFile) {
+                // Show loading state
+                moduleFrame.onload = function() {
+                    // Hide loading state if needed
+                };
+                
+                // Load the module
+                moduleFrame.src = moduleFile;
+            } else {
+                // Handle unknown module
+                moduleFrame.srcdoc = `
+                    <div style="padding: 20px; text-align: center;">
+                        <h2>Module Not Found</h2>
+                        <p>The requested module could not be loaded.</p>
+                        <p>Please check that the file ${moduleFile} exists.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Go back to modules
+        function goBackToModules() {
+            // Hide module content and show module selector
+            document.getElementById('moduleContent').classList.remove('active');
+            document.getElementById('moduleSelector').style.display = 'grid';
+            
+            // Clear the iframe
+            document.getElementById('moduleFrame').src = '';
+        }
+        
+        // Toggle dropdown menu
+        function toggleDropdown(dropdownId) {
+            const dropdown = document.getElementById(dropdownId);
+            dropdown.classList.toggle('show');
+            
+            // Close other dropdowns
+            const allDropdowns = document.querySelectorAll('.dropdown-menu');
+            allDropdowns.forEach(dropdown => {
+                if (dropdown.id !== dropdownId && dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            });
+            
+            // Close dropdown when clicking outside
+            window.onclick = function(event) {
+                if (!event.target.matches('.menu-button')) {
+                    allDropdowns.forEach(dropdown => {
+                        if (dropdown.classList.contains('show')) {
+                            dropdown.classList.remove('show');
+                        }
+                    });
+                }
+            };
+        }
+        
+        // Export data function
+        function exportData() {
+            // Get all data from localStorage
+            const data = {
+                users: JSON.parse(localStorage.getItem('users') || '[]'),
+                errorReports: JSON.parse(localStorage.getItem('errorReports') || '[]'),
+                exportDate: new Date().toISOString()
+            };
+            
+            // Create a blob and download link
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `apt_engineering_export_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Data exported successfully!', 'success');
+        }
+        
+        // Import data function
+        function importData(file) {
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    // Validate the data structure
+                    if (data.users && Array.isArray(data.users)) {
+                        localStorage.setItem('users', JSON.stringify(data.users));
+                    }
+                    
+                    if (data.errorReports && Array.isArray(data.errorReports)) {
+                        localStorage.setItem('errorReports', JSON.stringify(data.errorReports));
+                        errorReports = data.errorReports;
+                        
+                        // Update error count badge if user is admin
+                        if (currentUser && currentUser.role === 'admin') {
+                            updateErrorCountBadge();
+                        }
+                    }
+                    
+                    showNotification('Data imported successfully!', 'success');
+                } catch (error) {
+                    showNotification('Failed to import data: Invalid file format', 'error');
+                    console.error('Import error:', error);
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        // Show notification function
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Error reporting functions
+        function openErrorModal() {
+            document.getElementById('errorModal').style.display = 'flex';
+        }
+        
+        function closeErrorModal() {
+            document.getElementById('errorModal').style.display = 'none';
+            document.getElementById('errorListContainer').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('errorModule').value = '';
+            document.getElementById('errorCategory').value = '';
+            document.getElementById('errorSeverity').value = '';
+            document.getElementById('errorTitle').value = '';
+            document.getElementById('errorDescription').value = '';
+            document.getElementById('errorScreenshot').value = '';
+            document.getElementById('screenshotPreview').style.display = 'none';
+            document.getElementById('screenshotPreview').src = '';
+        }
+        
+        function toggleErrorList() {
+            const container = document.getElementById('errorListContainer');
+            if (container.style.display === 'block') {
+                container.style.display = 'none';
+            } else {
+                container.style.display = 'block';
+                loadUserErrorList();
+            }
+        }
+        
+        function loadUserErrorList() {
+            const errorList = document.getElementById('errorList');
+            const userErrors = errorReports.filter(error => error.reportedBy === currentUser.username);
+            
+            if (userErrors.length === 0) {
+                errorList.innerHTML = '<p>No issues reported yet.</p>';
+                return;
+            }
+            
+            errorList.innerHTML = userErrors.map(error => `
+                <div class="error-item">
+                    <div class="error-item-header">
+                        <div class="error-module">${error.module}</div>
+                        <div class="error-date">${new Date(error.date).toLocaleDateString()}</div>
+                    </div>
+                    <div class="error-category">${error.category}</div>
+                    <div class="error-description">${error.title}</div>
+                    <div class="error-status ${error.status}">Status: ${error.status}</div>
+                </div>
+            `).join('');
+        }
+        
+        function previewScreenshot() {
+            const fileInput = document.getElementById('errorScreenshot');
+            const preview = document.getElementById('screenshotPreview');
+            
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+        
+        function captureScreenshot() {
+            // In a real implementation, you would use a library like html2canvas
+            // This is a simplified version that just captures the current viewport
+            
+            html2canvas(document.body).then(canvas => {
+                const screenshot = canvas.toDataURL('image/png');
+                const preview = document.getElementById('screenshotPreview');
+                preview.src = screenshot;
+                preview.style.display = 'block';
+                
+                // Store the screenshot data for submission
+                preview.dataset.screenshot = screenshot;
+            });
+        }
+        
+        function submitErrorReport() {
+            const module = document.getElementById('errorModule').value;
+            const category = document.getElementById('errorCategory').value;
+            const severity = document.getElementById('errorSeverity').value;
+            const title = document.getElementById('errorTitle').value;
+            const description = document.getElementById('errorDescription').value;
+            const screenshotInput = document.getElementById('errorScreenshot');
+            const screenshotPreview = document.getElementById('screenshotPreview');
+            
+            if (!module || !category || !severity || !title || !description) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Create error report object
+            const errorReport = {
+                id: Date.now().toString(),
+                module,
+                category,
+                severity,
+                title,
+                description,
+                reportedBy: currentUser.username,
+                date: new Date().toISOString(),
+                status: 'new'
+            };
+            
+            // Handle screenshot if provided
+            if (screenshotInput.files && screenshotInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    errorReport.screenshot = e.target.result;
+                    saveErrorReport(errorReport);
+                };
+                reader.readAsDataURL(screenshotInput.files[0]);
+            } else if (screenshotPreview.dataset.screenshot) {
+                errorReport.screenshot = screenshotPreview.dataset.screenshot;
+                saveErrorReport(errorReport);
+            } else {
+                saveErrorReport(errorReport);
+            }
+        }
+        
+        function saveErrorReport(errorReport) {
+            // Add to error reports array
+            errorReports.push(errorReport);
+            
+            // Save to localStorage
+            localStorage.setItem('errorReports', JSON.stringify(errorReports));
+            
+            // Update admin error count badge if user is admin
+            if (currentUser.role === 'admin') {
+                updateErrorCountBadge();
+            }
+            
+            showNotification('Error report submitted successfully!', 'success');
+            closeErrorModal();
+        }
+        
+        // Admin error dashboard functions
+        function openErrorDashboard() {
+            if (currentUser.role !== 'admin') return;
+            
+            document.getElementById('errorDashboardModal').style.display = 'flex';
+            loadErrorDashboard();
+        }
+        
+        function closeErrorDashboard() {
+            document.getElementById('errorDashboardModal').style.display = 'none';
+        }
+        
+        function loadErrorDashboard() {
+            const dashboardList = document.getElementById('errorDashboardList');
+            const filteredReports = filterErrorReports();
+            
+            if (filteredReports.length === 0) {
+                dashboardList.innerHTML = '<p>No error reports found.</p>';
+                return;
+            }
+            
+            dashboardList.innerHTML = filteredReports.map(error => `
+                <div class="dashboard-error-item ${error.status}">
+                    <div class="dashboard-error-header">
+                        <div class="dashboard-error-title">${error.title}</div>
+                        <div class="error-date">${new Date(error.date).toLocaleDateString()}</div>
+                    </div>
+                    <div class="dashboard-error-meta">
+                        <span>Module: ${error.module}</span>
+                        <span>Category: ${error.category}</span>
+                        <span>Severity: ${error.severity}</span>
+                        <span>Reported by: ${error.reportedBy}</span>
+                    </div>
+                    <div class="dashboard-error-description">${error.description}</div>
+                    <div class="dashboard-error-actions">
+                        <button class="status-btn ${error.status}" onclick="changeErrorStatus('${error.id}', 'new')">New</button>
+                        <button class="status-btn ${error.status}" onclick="changeErrorStatus('${error.id}', 'in-progress')">In Progress</button>
+                        <button class="status-btn ${error.status}" onclick="changeErrorStatus('${error.id}', 'resolved')">Resolved</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function filterErrorReports() {
+            const statusFilter = document.getElementById('filterStatus').value;
+            const moduleFilter = document.getElementById('filterModule').value;
+            const severityFilter = document.getElementById('filterSeverity').value;
+            const userFilter = document.getElementById('filterUser').value;
+            
+            let filtered = errorReports;
+            
+            if (statusFilter !== 'all') {
+                filtered = filtered.filter(error => error.status === statusFilter);
+            }
+            
+            if (moduleFilter !== 'all') {
+                filtered = filtered.filter(error => error.module === moduleFilter);
+            }
+            
+            if (severityFilter !== 'all') {
+                filtered = filtered.filter(error => error.severity === severityFilter);
+            }
+            
+            if (userFilter !== 'all') {
+                filtered = filtered.filter(error => error.reportedBy === userFilter);
+            }
+            
+            return filtered;
+        }
+        
+        function changeErrorStatus(errorId, newStatus) {
+            const errorIndex = errorReports.findIndex(error => error.id === errorId);
+            
+            if (errorIndex !== -1) {
+                errorReports[errorIndex].status = newStatus;
+                localStorage.setItem('errorReports', JSON.stringify(errorReports));
+                loadErrorDashboard();
+                updateErrorCountBadge();
+            }
+        }
+        
+        function updateErrorCountBadge() {
+            if (currentUser.role !== 'admin') return;
+            
+            const newErrorCount = errorReports.filter(error => error.status === 'new').length;
+            document.getElementById('errorCountBadge').textContent = newErrorCount;
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const changePasswordModal = document.getElementById('changePasswordModal');
+            const errorModal = document.getElementById('errorModal');
+            const errorDashboardModal = document.getElementById('errorDashboardModal');
+            
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (event.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+            if (event.target === changePasswordModal) {
+                changePasswordModal.style.display = 'none';
+            }
+            if (event.target === errorModal) {
+                closeErrorModal();
+            }
+            if (event.target === errorDashboardModal) {
+                closeErrorDashboard();
+            }
+        };
+    </script>
+    
+    <!-- Include html2canvas for screenshot functionality -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</body>
+</html>

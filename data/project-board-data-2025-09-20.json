@@ -1,0 +1,972 @@
+{
+  "projects": [
+    {
+      "id": 5,
+      "name": "LAFARGE RE-ENGINEERING PROJECT PHASE 2",
+      "client": "LAFARGE",
+      "status": "Active",
+      "budget": 10000000,
+      "awardCost": 10000000,
+      "dueDate": "2023-12-31",
+      "description": "To be added",
+      "tasks": [],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "Completed"
+        },
+        {
+          "stage": "Procurement",
+          "status": "Completed"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "Completed"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "Completed"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "Completed"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Completed"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Completed"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Completed"
+        }
+      ],
+      "financials": {
+        "budget": 10000000,
+        "spent": 0,
+        "forecastedCost": 10000000
+      },
+      "risks": [
+        {
+          "id": 2,
+          "description": "New Risk Description",
+          "impact": "Medium",
+          "probability": "Medium",
+          "mitigation": "Mitigation Plan"
+        },
+        {
+          "id": 3,
+          "description": "New Risk Description",
+          "impact": "Medium",
+          "probability": "Medium",
+          "mitigation": "Mitigation Plan"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ISLAND BED",
+      "client": "APT ENGINEERING",
+      "status": "Active",
+      "budget": 800000,
+      "awardCost": 800000,
+      "dueDate": "2025-09-15",
+      "description": "Fabrication of ISLAND BED PROTOTYPE",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Parameters Design",
+          "assignee": "MM",
+          "dueDate": "2025-09-01",
+          "priority": "High",
+          "status": "Not Started",
+          "description": "Making parametric design on Island bed"
+        },
+        {
+          "id": 2,
+          "name": "Fabrication",
+          "assignee": "AS",
+          "dueDate": "2025-09-03",
+          "priority": "High",
+          "status": "Not Started",
+          "description": "Fabrication Works on Island bed"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Procurement",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Not Started"
+        }
+      ],
+      "financials": {
+        "budget": 800000,
+        "spent": 0,
+        "forecastedCost": 800000
+      },
+      "risks": []
+    },
+    {
+      "id": 9,
+      "name": "COUCH  BED SAMPLE",
+      "client": "APT ENGINEERING",
+      "status": "Active",
+      "budget": 1000000,
+      "awardCost": 1000000,
+      "dueDate": "2025-10-04",
+      "description": "Fabrication of coach bed prototype",
+      "tasks": [],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Design",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Procurement",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Not Started"
+        }
+      ],
+      "financials": {
+        "budget": 1000000,
+        "spent": 0,
+        "forecastedCost": 1000000
+      },
+      "risks": []
+    },
+    {
+      "id": 10,
+      "name": "MODULO SAMPLE",
+      "client": "APT ENGINEERING",
+      "status": "Active",
+      "budget": 1500000,
+      "awardCost": 1500000,
+      "dueDate": "2025-10-12",
+      "description": "Fabrication of Modulo prototype",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Patametric Designing of  modullo sample",
+          "assignee": "MM",
+          "dueDate": "2025-09-01",
+          "priority": "Medium",
+          "status": "Not Started",
+          "description": "Make a parametric design of modulo sample "
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Design",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Procurement",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Not Started"
+        }
+      ],
+      "financials": {
+        "budget": 1500000,
+        "spent": 0,
+        "forecastedCost": 1500000
+      },
+      "risks": []
+    },
+    {
+      "id": 13,
+      "name": "Chair Sample",
+      "client": "APT ENGINEERING",
+      "status": "Active",
+      "budget": 15000,
+      "awardCost": 15000,
+      "dueDate": "2025-08-31",
+      "description": "Fabrication of bouquet chair sample",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Painting & Spraying",
+          "assignee": "AS",
+          "dueDate": "2025-08-31",
+          "priority": "High",
+          "status": "Not Started",
+          "description": ""
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "Completed"
+        },
+        {
+          "stage": "Procurement",
+          "status": "Completed"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "Completed"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "Completed"
+        },
+        {
+          "stage": "Finishing",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Completed"
+        },
+        {
+          "stage": "Close Out",
+          "status": "In Progress"
+        }
+      ],
+      "financials": {
+        "budget": 15000,
+        "spent": 0,
+        "forecastedCost": 15000
+      },
+      "risks": []
+    },
+    {
+      "id": 14,
+      "name": "SKILLFORGE 2025",
+      "client": "APT ENGINEERING",
+      "status": "Active",
+      "budget": 200000,
+      "awardCost": 200000,
+      "dueDate": "2025-09-15",
+      "description": "Freecad and parametric design training",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Introductory class",
+          "assignee": "AOP",
+          "dueDate": "2025-09-01",
+          "priority": "High",
+          "status": "Not Started",
+          "description": "Welcoming of learners and introductory address"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "Completed"
+        },
+        {
+          "stage": "Procurement",
+          "status": "Completed"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "Completed"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "Completed"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "Completed"
+        },
+        {
+          "stage": "Finishing",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Completed"
+        },
+        {
+          "stage": "Close Out",
+          "status": "In Progress"
+        }
+      ],
+      "financials": {
+        "budget": 200000,
+        "spent": 0,
+        "forecastedCost": 200000
+      },
+      "risks": []
+    },
+    {
+      "id": 15,
+      "name": "Mr Wale Gate",
+      "client": "Mr Wale",
+      "status": "Active",
+      "budget": 500000,
+      "awardCost": 500000,
+      "dueDate": "2025-09-05",
+      "description": "Fabrication of Mr Wale Gate",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Finishing & painting",
+          "assignee": "AS",
+          "dueDate": "2025-09-03",
+          "priority": "High",
+          "status": "Not Started",
+          "description": "Completion of finish work and painting of Mr Wale gate"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "Completed"
+        },
+        {
+          "stage": "Procurement",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Not Started"
+        }
+      ],
+      "financials": {
+        "budget": 500000,
+        "spent": 0,
+        "forecastedCost": 500000
+      },
+      "risks": []
+    },
+    {
+      "id": 16,
+      "name": "TOILET CABIN CHAIR SAMPLE",
+      "client": "APT ENGINEERING",
+      "status": "Active",
+      "budget": 400000,
+      "awardCost": 400000,
+      "dueDate": "2025-09-05",
+      "description": "Fabrication of toilet cabin sample",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Fabrication work on toilet cabin",
+          "assignee": "AS",
+          "dueDate": "2025-09-05",
+          "priority": "High",
+          "status": "Not Started",
+          "description": "Complete fabrication Work on toilet cabin"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Procurement",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Finishing",
+          "status": "In Progress"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Not Started"
+        }
+      ],
+      "financials": {
+        "budget": 400000,
+        "spent": 0,
+        "forecastedCost": 400000
+      },
+      "risks": []
+    },
+    {
+      "id": 17,
+      "name": "Habrams Shelf",
+      "client": "Habrams Energy Service Limited",
+      "status": "Active",
+      "budget": 400000,
+      "awardCost": 400000,
+      "dueDate": "2025-09-06",
+      "description": "Fabrication of Steel shelf",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Painting & Spraying",
+          "assignee": "AS",
+          "dueDate": "2025-09-06",
+          "priority": "High",
+          "status": "Not Started",
+          "description": "Painting and Finishing"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "Completed"
+        },
+        {
+          "stage": "Procurement",
+          "status": "Completed"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "Completed"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "Completed"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "Completed"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Completed"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Completed"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Completed"
+        }
+      ],
+      "financials": {
+        "budget": 400000,
+        "spent": 0,
+        "forecastedCost": 400000
+      },
+      "risks": []
+    },
+    {
+      "id": 18,
+      "name": "Design of coffee table",
+      "client": "Amosemn",
+      "status": "Active",
+      "budget": 50000,
+      "awardCost": 50000,
+      "dueDate": "2025-09-10",
+      "description": "Detail design of 3 units of coffee table",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Design 3 units of coffee table",
+          "assignee": "MM",
+          "dueDate": "2025-09-10",
+          "priority": "Medium",
+          "status": "Not Started",
+          "description": "Make design parametric"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "Completed"
+        },
+        {
+          "stage": "Procurement",
+          "status": "Completed"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "Completed"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "Completed"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "Completed"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Completed"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Completed"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Completed"
+        }
+      ],
+      "financials": {
+        "budget": 50000,
+        "spent": 0,
+        "forecastedCost": 50000
+      },
+      "risks": []
+    },
+    {
+      "id": 19,
+      "name": "Amosemn Table Lamp",
+      "client": "Amosemn",
+      "status": "Active",
+      "budget": 50000,
+      "awardCost": 50000,
+      "dueDate": "2025-09-10",
+      "description": "Detail design of 2 units of table lamp",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Parametric design of table lamp",
+          "assignee": "MM",
+          "dueDate": "2025-09-10",
+          "priority": "Medium",
+          "status": "Not Started",
+          "description": "Make design parametric"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Completed"
+        },
+        {
+          "stage": "Planning",
+          "status": "Completed"
+        },
+        {
+          "stage": "Design",
+          "status": "Completed"
+        },
+        {
+          "stage": "Procurement",
+          "status": "Completed"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Completed"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "Completed"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "Completed"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "Completed"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Completed"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Completed"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Completed"
+        }
+      ],
+      "financials": {
+        "budget": 50000,
+        "spent": 0,
+        "forecastedCost": 50000
+      },
+      "risks": []
+    },
+    {
+      "id": 20,
+      "name": "Amosemn Freecad Training",
+      "client": "Amosemn",
+      "status": "Active",
+      "budget": 10000,
+      "awardCost": 10000,
+      "dueDate": "2025-09-30",
+      "description": "Amosemn Freecad personal training",
+      "tasks": [
+        {
+          "id": 1,
+          "name": "Training preparation",
+          "assignee": "MM",
+          "dueDate": "2025-09-25",
+          "priority": "Medium",
+          "status": "Not Started",
+          "description": "Prepare training schedule for Freecad"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Start",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Planning",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Design",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Procurement",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Cutting & Prep",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Tacking & Assembly",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Fitups and Tolerance Checks",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Final Welding",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Finishing",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Delivery and Pickup Notice",
+          "status": "Not Started"
+        },
+        {
+          "stage": "Close Out",
+          "status": "Not Started"
+        }
+      ],
+      "financials": {
+        "budget": 10000,
+        "spent": 0,
+        "forecastedCost": 10000
+      },
+      "risks": []
+    }
+  ],
+  "teamMembers": [
+    {
+      "id": "JS",
+      "name": "Sanmi Temitope Oladele",
+      "position": "OPERATION MANAGER",
+      "specialization": "OPERATION",
+      "bio": "Experienced leader with a proven track record in delivering complex engineering projects.",
+      "projects": [],
+      "education": [],
+      "certifications": [],
+      "achievements": []
+    },
+    {
+      "id": "MM",
+      "name": "Mike Monday",
+      "position": "Design Lead",
+      "specialization": "DESIGNING",
+      "bio": "",
+      "projects": [],
+      "education": [],
+      "certifications": [],
+      "achievements": []
+    },
+    {
+      "id": "AS",
+      "name": "Adams Sunday",
+      "position": "Fabrication Lead",
+      "specialization": "Fabrication ",
+      "bio": "",
+      "projects": [],
+      "education": [],
+      "certifications": [],
+      "achievements": []
+    },
+    {
+      "id": "AOP",
+      "name": "Abe Olatunde Peter",
+      "position": "MANAGING DIRECTOR",
+      "specialization": "Structural Engineering & Project Management",
+      "bio": "Experienced leader with a proven track record in delivering complex engineering projects.",
+      "projects": [],
+      "education": [],
+      "certifications": [],
+      "achievements": []
+    }
+  ],
+  "calendarEvents": [
+    {
+      "id": 1,
+      "title": "Project Planning Meeting",
+      "projectId": 1,
+      "date": "2025-06-10",
+      "time": "10:00",
+      "priority": "High"
+    },
+    {
+      "id": 2,
+      "title": "Safety Inspection",
+      "projectId": 2,
+      "date": "2025-06-12",
+      "time": "13:00",
+      "priority": "Medium"
+    },
+    {
+      "id": 3,
+      "title": "Welding Inspection",
+      "projectId": 3,
+      "date": "2025-06-25",
+      "time": "14:00",
+      "priority": "High"
+    },
+    {
+      "id": 4,
+      "title": "Project Kickoff Meeting",
+      "projectId": 4,
+      "date": "2025-06-05",
+      "time": "11:00",
+      "priority": "Medium"
+    },
+    {
+      "id": 5,
+      "title": "Client Presentation",
+      "projectId": 1,
+      "date": "2025-06-18",
+      "time": "15:00",
+      "priority": "High"
+    }
+  ]
+}
