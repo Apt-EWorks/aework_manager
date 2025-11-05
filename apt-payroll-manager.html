@@ -22,82 +22,7 @@
       max-width: 1400px;
       margin: 0 auto;
     }
-    /* Login Screen */
-    .login-screen {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: white;
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .login-box {
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-      padding: 30px;
-      width: 100%;
-      max-width: 400px;
-    }
-    .login-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .login-header h2 {
-      color: #2c5282;
-      margin-bottom: 10px;
-    }
-    .login-header p {
-      color: #4a5568;
-      opacity: 0.8;
-    }
-    .login-form .form-group {
-      margin-bottom: 15px;
-    }
-    .login-form .form-group label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: 500;
-      color: #4a5568;
-    }
-    .login-form .form-group input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd5e0;
-      border-radius: 6px;
-      font-size: 14px;
-    }
-    .login-buttons {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .github-login {
-      background: #24292e;
-      color: white;
-      padding: 10px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-    .github-login:hover {
-      background: #1a1e23;
-      transform: translateY(-2px);
-    }
-    .github-login i {
-      font-size: 20px;
-    }
+    /* Login Screen - REMOVED */
     /* Header Styles */
     header {
       background: linear-gradient(to right, #1a3a6c, #2c5282);
@@ -656,37 +581,7 @@
   </style>
 </head>
 <body>
-  <!-- Login Screen -->
-  <div class="login-screen" id="loginScreen">
-    <div class="login-box">
-      <div class="login-header">
-        <h2>Apt Engineering Works Payroll System</h2>
-        <p>Secure login required to access payroll data</p>
-      </div>
-      <div class="login-form">
-        <div class="form-group">
-          <label for="username">GitHub Username</label>
-          <input type="text" id="username" placeholder="Enter your GitHub username">
-        </div>
-        <div class="form-group">
-          <label for="password">GitHub Personal Access Token</label>
-          <input type="password" id="password" placeholder="Enter your GitHub token">
-        </div>
-        <div class="login-buttons">
-          <button class="btn btn-info" onclick="loginWithGitHub()">
-            <i class="fab fa-github"></i> Login with GitHub
-          </button>
-        </div>
-        <div style="margin-top: 15px; font-size: 12px; color: #718096;">
-          <p><i class="fas fa-info-circle"></i> Need a token? <a href="https://github.com/settings/tokens" target="_blank">Create a personal access token</a> with repo access.</p>
-          <p style="margin-top: 5px; font-size: 11px;">
-            <i class="fas fa-exclamation-triangle" style="color: #ed8936;"></i> 
-            <strong>Important:</strong> Token must have <code>repo</code> permission to read/write data.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Login Screen REMOVED -->
   <div class="edit-lock-warning" id="editLockWarning">
     ⚠️ Another session is editing this payroll. Avoid concurrent edits.
   </div>
@@ -922,19 +817,16 @@
     const GITHUB_REPO_NAME = "aework_manager.github.io";
     const PAYROLL_FILE_PATH = "apt-payroll-manager-data.json";
     const CONTACTS_FILE_PATH = "apt-work-manager-contacts.json";
-    
-    // === User Authentication ===
-    let currentUser = null;
-    let githubToken = null;
+    // === User Authentication REMOVED ===
+    let currentUser = { name: "Anonymous User" }; // Default user
+    let githubToken = null; // No authentication required
     let githubDefaultBranch = "main";
     let syncInterval = null;
     let syncRetryCount = 0;
     const MAX_SYNC_RETRIES = 3;
-
     // === Edit Lock System ===
     const LOCK_KEY = "aptPayrollEditLock";
     const LOCK_TIMEOUT = 5 * 60 * 1000; // 5 minutes
-
     function acquireEditLock() {
       const now = Date.now();
       const existing = localStorage.getItem(LOCK_KEY);
@@ -945,18 +837,15 @@
       }
       setInterval(() => localStorage.setItem(LOCK_KEY, Date.now()), 120000);
     }
-
     // === Data Management ===
     let employees = [];
     let payrollHistory = [];
     let managerName = "John Manager";
     let signatureImage = null;
     let currentPaymentDate = new Date().toISOString().split('T')[0];
-
     const localStorageKey = "aptEngineeringPayrollData";
     const signatureStorageKey = "aptPayrollSignature";
     const lastSyncKey = "aptPayrollLastSync";
-
     function resetToDefault() {
       employees = [
         { name: "Abe Abiola", idNo: "AEWP-001", status: "Permanent", daysWorked: 22, basic: 35000, transport: 15000, housing: 15000, iou: 0 },
@@ -969,7 +858,6 @@
       signatureImage = null;
       currentPaymentDate = new Date().toISOString().split('T')[0];
     }
-
     function loadData() {
       const savedData = localStorage.getItem(localStorageKey);
       if (savedData) {
@@ -990,7 +878,6 @@
       }
       loadSignature();
     }
-
     function saveData() {
       const data = { 
         employees, 
@@ -1002,7 +889,6 @@
       };
       localStorage.setItem(localStorageKey, JSON.stringify(data));
     }
-
     // === Notification System ===
     function showNotification(message, type = "info") {
       const notif = document.createElement("div");
@@ -1016,125 +902,45 @@
       document.body.appendChild(notif);
       setTimeout(() => notif.remove(), 4000);
     }
-
-    // === Authentication System ===
-    function showLoginScreen() {
-      document.getElementById('loginScreen').style.display = 'flex';
-    }
-
-    function hideLoginScreen() {
-      document.getElementById('loginScreen').style.display = 'none';
-    }
-
-    function loginWithGitHub() {
-      const username = document.getElementById('username').value;
-      const token = document.getElementById('password').value;
-      if (!username || !token) {
-        showNotification("Please enter both username and token", "error");
-        return;
-      }
-
-      fetch('https://api.github.com/user', {
-        headers: {
-          'Authorization': `token ${token}`,
-          'Accept': 'application/vnd.github.v3+json'
-        }
-      })
-      .then(response => {
-        if (!response.ok) throw new Error('Invalid GitHub credentials');
-        return response.json();
-      })
-      .then(userData => {
-        currentUser = {
-          username: userData.login,
-          name: userData.name || userData.login,
-          avatarUrl: userData.avatar_url
-        };
-        githubToken = token;
-
-        document.getElementById('userName').textContent = currentUser.name;
-        document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
-        if (currentUser.avatarUrl) {
-          document.getElementById('userAvatar').style.backgroundImage = `url(${currentUser.avatarUrl})`;
-          document.getElementById('userAvatar').style.backgroundSize = 'cover';
-          document.getElementById('userAvatar').style.color = 'transparent';
-        }
-
-        getRepoDefaultBranch().then(branch => {
-          githubDefaultBranch = branch;
-          hideLoginScreen();
-          showNotification(`Welcome, ${currentUser.name}!`, "success");
-          localStorage.setItem('aptPayrollUser', JSON.stringify(currentUser));
-          localStorage.setItem('aptPayrollToken', githubToken);
-          initializeGitHubSync();
-        });
-      })
-      .catch(error => {
-        showNotification(error.message, "error");
-      });
-    }
-
-    function getRepoDefaultBranch() {
-      return fetch(`https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}`, {
-        headers: {
-          'Authorization': `token ${githubToken}`,
-          'Accept': 'application/vnd.github.v3+json'
-        }
-      })
-      .then(r => r.json())
-      .then(d => d.default_branch || "main")
-      .catch(() => "main");
-    }
-
+    // === Authentication System REMOVED ===
+    // Removed login screen and GitHub authentication functions
+    // Automatically set up user without login
     function logout() {
-      if (confirm("Log out?")) {
-        currentUser = null;
-        githubToken = null;
-        if (syncInterval) clearInterval(syncInterval);
-        localStorage.removeItem('aptPayrollUser');
-        localStorage.removeItem('aptPayrollToken');
-        showLoginScreen();
+      // Since there's no login, logout just refreshes the page
+      if (confirm("Refresh the page?")) {
+        location.reload();
       }
     }
-
     // === GitHub Synchronization ===
+    // Modified to work without authentication (read-only or local only)
     function initializeGitHubSync() {
-      document.getElementById('syncStatusText').textContent = "Syncing...";
-      document.getElementById('syncStatus').className = 'sync-status syncing';
+      document.getElementById('syncStatusText').textContent = "Local Mode";
+      document.getElementById('syncStatus').className = 'sync-status';
+      // Try to load from GitHub if possible, but don't require authentication
       loadFromGitHub().then(() => {
-        syncInterval = setInterval(syncToGitHub, 300000);
-        document.getElementById('syncStatusText').textContent = "Synced";
-        document.getElementById('syncStatus').className = 'sync-status';
-        showNotification("Connected to GitHub", "success");
+        document.getElementById('syncStatusText').textContent = "Loaded Data";
+        showNotification("Data loaded successfully", "success");
         syncRetryCount = 0;
       }).catch(() => {
-        syncInterval = setInterval(syncToGitHub, 300000);
-        showNotification("Using local data. Will sync later.", "info");
+        document.getElementById('syncStatusText').textContent = "Local Mode Only";
+        showNotification("Working in local mode", "info");
       });
     }
-
     async function loadFromGitHub() {
-      if (!githubToken) return;
+      // Try to load without authentication (public repo)
       try {
-        const response = await fetch(`https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${PAYROLL_FILE_PATH}`, {
-          headers: { 'Authorization': `token ${githubToken}` }
-        });
+        const response = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${PAYROLL_FILE_PATH}`);
         if (!response.ok && response.status !== 404) throw new Error(`GitHub error: ${response.status}`);
         if (response.status === 404) return;
-
-        const data = await response.json();
-        const fileContent = JSON.parse(atob(data.content));
-
+        const fileContent = await response.json();
         if (!fileContent.lastSync || new Date(fileContent.lastSync) > new Date(localStorage.getItem(lastSyncKey) || 0)) {
           employees = fileContent.employees || [];
           payrollHistory = fileContent.payrollHistory || [];
           managerName = fileContent.managerName || "John Manager";
           signatureImage = fileContent.signatureImage || null;
           currentPaymentDate = fileContent.currentPaymentDate || new Date().toISOString().split('T')[0];
-
           localStorage.setItem(lastSyncKey, fileContent.lastSync);
           saveData();
-
           renderTable();
           renderHistory();
           document.getElementById('managerName').value = managerName;
@@ -1146,103 +952,32 @@
         throw e;
       }
     }
-
     async function syncToGitHub() {
-      if (!githubToken || !currentUser) return;
-      try {
-        document.getElementById('syncStatusText').textContent = "Syncing...";
-        document.getElementById('syncStatus').className = 'sync-status syncing';
-
-        const shaResponse = await fetch(`https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${PAYROLL_FILE_PATH}`, {
-          headers: { 'Authorization': `token ${githubToken}` }
-        });
-        let sha = null;
-        if (shaResponse.ok) sha = (await shaResponse.json()).sha;
-
-        const now = new Date().toISOString();
-        const data = {
-          employees,
-          payrollHistory,
-          managerName,
-          signatureImage,
-          currentPaymentDate,
-          lastSync: now,
-          lastSyncBy: currentUser.name,
-          lastSyncAt: now
-        };
-
-        const payload = {
-          message: `Sync payroll data - ${now}`,
-          content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2)))),
-          branch: githubDefaultBranch
-        };
-        if (sha) payload.sha = sha;
-
-        const method = sha ? 'PUT' : 'POST';
-        const url = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${PAYROLL_FILE_PATH}`;
-
-        const response = await fetch(url, {
-          method,
-          headers: {
-            'Authorization': `token ${githubToken}`,
-            'Accept': 'application/vnd.github.v3+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-          const err = await response.json();
-          throw new Error(err.message || `GitHub error: ${response.status}`);
-        }
-
-        localStorage.setItem(lastSyncKey, now);
-        document.getElementById('syncStatusText').textContent = "Synced";
-        document.getElementById('syncStatus').className = 'sync-status';
-        syncRetryCount = 0;
-      } catch (error) {
-        syncRetryCount++;
-        if (syncRetryCount <= MAX_SYNC_RETRIES) {
-          setTimeout(syncToGitHub, 10000 * syncRetryCount);
-        } else {
-          document.getElementById('syncStatusText').textContent = "Sync failed";
-          document.getElementById('syncStatus').className = 'sync-status error';
-          showNotification(`Sync failed: ${error.message}`, "error");
-        }
-      }
+      // Since we removed authentication, sync is disabled
+      showNotification("GitHub sync requires authentication", "error");
+      return;
     }
-
     function base64Encode(str) {
       return btoa(unescape(encodeURIComponent(str)));
     }
     function base64Decode(str) {
       return decodeURIComponent(escape(atob(str)));
     }
-
     // === UI & Lifecycle ===
     window.onload = () => {
-      const savedUser = localStorage.getItem('aptPayrollUser');
-      const savedToken = localStorage.getItem('aptPayrollToken');
-      if (savedUser && savedToken) {
-        currentUser = JSON.parse(savedUser);
-        githubToken = savedToken;
-        getRepoDefaultBranch().then(branch => {
-          githubDefaultBranch = branch;
-          initializeGitHubSync();
-          acquireEditLock();
-          loadData();
-          document.getElementById('paymentDate').value = currentPaymentDate;
-          renderTable();
-          renderHistory();
-          initToggles();
-          loadContactsFromWorkManager();
-          hideLoginScreen();
-        });
-      } else {
-        showLoginScreen();
-      }
+      // Skip login screen and go straight to the application
+      acquireEditLock();
+      loadData();
+      document.getElementById('paymentDate').value = currentPaymentDate;
+      renderTable();
+      renderHistory();
+      initToggles();
+      loadContactsFromWorkManager();
+      
+      // Set up default user info
+      document.getElementById('userName').textContent = "Anonymous User";
+      document.getElementById('userAvatar').textContent = "A";
     };
-
     function initToggles() {
       document.getElementById('toggleDeductions').onchange = (e) => {
         document.getElementById('deductionsPanel').style.display = e.target.checked ? 'grid' : 'none';
@@ -1253,7 +988,6 @@
       document.getElementById('toggleDeductions').dispatchEvent(new Event('change'));
       document.getElementById('toggleCalculated').dispatchEvent(new Event('change'));
     }
-
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1261,23 +995,19 @@
       event.currentTarget.classList.add('active');
       if (tabId === 'history') renderHistory();
     }
-
     function updatePaymentDate() {
       currentPaymentDate = document.getElementById('paymentDate').value;
       saveData();
     }
-
     function updateManagerName(name) {
       managerName = name;
       saveData();
     }
-
     // === Signature Management ===
     function loadSignature() {
       signatureImage = localStorage.getItem(signatureStorageKey);
       updateSignaturePreview();
     }
-
     function updateSignaturePreview() {
       const preview = document.getElementById('signaturePreview');
       if (signatureImage) {
@@ -1286,7 +1016,6 @@
         preview.innerHTML = `<span id="signaturePlaceholder" style="color: #a0aec0;">No signature uploaded</span>`;
       }
     }
-
     function handleSignatureUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1308,7 +1037,6 @@
       };
       reader.readAsDataURL(file);
     }
-
     function removeSignature() {
       if (confirm("Remove signature?")) {
         signatureImage = null;
@@ -1318,7 +1046,6 @@
         showNotification("Signature removed", "success");
       }
     }
-
     // === History Functions ===
     function savePayrollRun() {
       if (!currentPaymentDate) return alert("Set payment date.");
@@ -1341,10 +1068,9 @@
       payrollHistory.unshift(run);
       saveData();
       renderHistory();
-      if (githubToken) syncToGitHub();
+      // GitHub sync disabled due to no authentication
       alert(`Payroll saved for ${new Date(currentPaymentDate).toLocaleDateString()}`);
     }
-
     function calculateTotals() {
       const totalGross = employees.reduce((s, e) => s + calculateGross(e), 0);
       const totalNet = employees.reduce((s, e) => {
@@ -1357,14 +1083,12 @@
       }, 0);
       return { gross: totalGross, net: totalNet, personnelCost };
     }
-
     function renderHistory() {
       const container = document.getElementById("historyContainer");
       container.innerHTML = "";
       const filter = document.getElementById("historyFilter").value;
       const now = new Date();
       let filtered = [...payrollHistory];
-
       if (filter === "last3") {
         const d = new Date(); d.setMonth(d.getMonth() - 3);
         filtered = filtered.filter(r => new Date(r.date) >= d);
@@ -1374,12 +1098,10 @@
       } else if (filter === "year") {
         filtered = filtered.filter(r => new Date(r.date).getFullYear() === now.getFullYear());
       }
-
       if (filtered.length === 0) {
         container.innerHTML = `<div style="text-align:center;padding:20px;color:#718096;">No history found.</div>`;
         return;
       }
-
       filtered.forEach(r => {
         const card = document.createElement("div");
         card.className = "history-card";
@@ -1398,7 +1120,6 @@
         container.appendChild(card);
       });
     }
-
     function viewPayrollRun(id) {
       const run = payrollHistory.find(r => r.id === id);
       if (!run) return;
@@ -1412,7 +1133,6 @@
       setTimeout(() => employees = temp, 100);
       alert("Viewing historical data. Changes not saved.");
     }
-
     function reusePayrollRun(id) {
       if (!confirm("Replace current data?")) return;
       const run = payrollHistory.find(r => r.id === id);
@@ -1425,21 +1145,18 @@
       saveData();
       switchTab('current');
     }
-
     function deletePayrollRun(id) {
       if (confirm("Delete this payroll run?")) {
         payrollHistory = payrollHistory.filter(r => r.id !== id);
         saveData();
         renderHistory();
-        if (githubToken) syncToGitHub();
+        // GitHub sync disabled
       }
     }
-
     // === Contact & Sync ===
     let availableContacts = [];
     let currentEmployeeIndex = null;
     let selectedContactIndex = null;
-
     function openContactModal(index) {
       currentEmployeeIndex = index;
       selectedContactIndex = null;
@@ -1463,7 +1180,6 @@
       });
       modal.style.display = 'flex';
     }
-
     function confirmContactSelection() {
       if (selectedContactIndex === null) return showNotification("Select a contact", "error");
       const c = availableContacts[selectedContactIndex];
@@ -1472,11 +1188,9 @@
       renderTable();
       closeContactModal();
     }
-
     function closeContactModal() {
       document.getElementById('contactModal').style.display = 'none';
     }
-
     function filterContacts() {
       const term = document.getElementById('contactSearch').value.toLowerCase();
       document.querySelectorAll('.contact-item').forEach(item => {
@@ -1484,7 +1198,6 @@
         item.style.display = txt.includes(term) ? 'block' : 'none';
       });
     }
-
     function loadContactsFromWorkManager() {
       const local = localStorage.getItem('contacts');
       if (local) {
@@ -1492,25 +1205,22 @@
         showNotification("Contacts loaded", "success");
         return;
       }
-      if (githubToken) fetchContactsFromGitHub();
-      else setupDefaultContacts();
+      // Try to fetch contacts without authentication
+      fetchContactsFromGitHub().catch(() => setupDefaultContacts());
     }
-
     async function fetchContactsFromGitHub() {
       try {
-        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${CONTACTS_FILE_PATH}`, {
-          headers: { 'Authorization': `token ${githubToken}` }
-        });
+        const res = await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${CONTACTS_FILE_PATH}`);
         if (res.ok) {
-          const data = await res.json();
-          availableContacts = JSON.parse(atob(data.content));
-          showNotification("Contacts from GitHub", "success");
+          availableContacts = await res.json();
+          showNotification("Contacts loaded from GitHub", "success");
+        } else {
+          setupDefaultContacts();
         }
       } catch (e) {
         setupDefaultContacts();
       }
     }
-
     function setupDefaultContacts() {
       availableContacts = [
         { name: "John Manager", designation: "Project Manager" },
@@ -1518,7 +1228,6 @@
         { name: "Jeremiah Dennis", designation: "Contract Staff" }
       ];
     }
-
     // === Employee Management ===
     function addEmployee() {
       const newId = `AEWP-${String(employees.length + 1).padStart(3, '0')}`;
@@ -1528,26 +1237,22 @@
       });
       renderTable();
     }
-
     function updateField(index, field, value) {
       employees[index][field] = value;
       renderTable();
     }
-
     function deleteEmployee(index) {
       if (confirm("Delete?")) {
         employees.splice(index, 1);
         renderTable();
       }
     }
-
     // === Calculations ===
     function calculateGross(emp) {
       return emp.status === "Permanent"
         ? (emp.basic + emp.transport + emp.housing) * emp.daysWorked
         : (emp.basic + emp.transport) * emp.daysWorked;
     }
-
     function calculateDeductions(emp, gross) {
       const p = (id) => parseFloat(document.getElementById(id).value) / 100;
       const paye = gross * (emp.status === "Permanent" ? p("payePermanent") : p("payeContract"));
@@ -1559,16 +1264,13 @@
         workmen: gross * p("workmen")
       };
     }
-
     function calculateNet(emp, gross, deductions) {
       const totalDed = deductions.paye + deductions.staffPension + deductions.medicals + deductions.workmen + emp.iou;
       return gross - totalDed;
     }
-
     function formatCurrency(value) {
       return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(value || 0);
     }
-
     function renderTable() {
       const tbody = document.getElementById("tableBody");
       tbody.innerHTML = "";
@@ -1606,7 +1308,6 @@
       updateSummary();
       saveData();
     }
-
     function updateSummary() {
       const totals = calculateTotals();
       document.getElementById("totalEmployees").textContent = employees.length;
@@ -1615,7 +1316,6 @@
       document.getElementById("totalPersonnel").textContent = formatCurrency(totals.personnelCost);
       document.getElementById("employeeCount").textContent = employees.length;
     }
-
     // === Payslip Generation ===
     function generatePayslip(index) {
       const emp = employees[index];
@@ -1688,11 +1388,9 @@
         </div>`;
       container.style.display = 'block';
     }
-
     function printPayslip() {
       window.print();
     }
-
     // === Backup & Restore ===
     function backupData() {
       const data = { employees, payrollHistory, managerName, signatureImage, currentPaymentDate };
@@ -1702,11 +1400,9 @@
       a.download = `payroll-backup-${new Date().toISOString().split('T')[0]}.json`;
       a.click();
     }
-
     function restoreData() {
       document.getElementById('restoreFileInput').click();
     }
-
     document.getElementById('restoreFileInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1726,7 +1422,7 @@
             renderHistory();
             document.getElementById('managerName').value = managerName;
             updateSignaturePreview();
-            if (githubToken) syncToGitHub();
+            // GitHub sync disabled
             alert("Data restored.");
           }
         } catch (err) {
@@ -1736,7 +1432,6 @@
       reader.readAsText(file);
       e.target.value = '';
     });
-
     function resetData() {
       if (confirm("Reset all data?")) {
         localStorage.removeItem(localStorageKey);
@@ -1747,11 +1442,10 @@
         document.getElementById('paymentDate').value = currentPaymentDate;
         document.getElementById('managerName').value = managerName;
         updateSignaturePreview();
-        if (githubToken) syncToGitHub();
+        // GitHub sync disabled
         alert("Data reset.");
       }
     }
-
     function togglePanel(el) {
       el.closest('.panel').classList.toggle('collapsed');
     }

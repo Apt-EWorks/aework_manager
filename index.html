@@ -226,7 +226,6 @@
             background-color: #dc3545;
         }
         /* --- End Import/Export Styles --- */
-        
         /* Login Modal Styles */
         .login-modal {
             position: fixed;
@@ -387,7 +386,6 @@
             align-items: center;
             z-index: 2001;
         }
-        
         /* --- Error Reporting Styles --- */
         .error-report-button {
             position: fixed;
@@ -600,7 +598,6 @@
         .screenshot-capture-btn:hover {
             background: #2980b9;
         }
-        
         /* --- Admin Error Dashboard Styles --- */
         .error-dashboard-modal {
             position: fixed;
@@ -781,32 +778,29 @@
         <div class="login-container">
             <div class="login-header">
                 <h2>Apt Engineering Access</h2>
-                <p>Enter your GitHub Token</p>
+                <p>Enter your credentials</p>
             </div>
             <div class="login-form">
                 <div class="form-group">
-                    <label for="githubToken">GitHub Token</label>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
                     <div class="password-input-container">
-                        <input type="password" id="githubToken" placeholder="ghp_xxx..." required>
-                        <button type="button" class="password-toggle" onclick="togglePassword('githubToken')">
+                        <input type="password" id="password" placeholder="Enter password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
                             <i class="fas fa-eye"></i>
                         </button>
                     </div>
-                    <small>Get one: <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a></small>
                 </div>
-                <div class="form-group">
-                    <label for="githubRepo">Repository (owner/repo)</label>
-                    <input type="text" id="githubRepo" placeholder="your-org/data-repo" value="your-org/data-repo">
+                <button class="login-btn" onclick="login()">Login</button>
+                <div class="register-link">
+                    <p>Don't have an account? <a href="#" onclick="showRegisterForm()">Register here</a></p>
                 </div>
-                <div class="form-group">
-                    <label for="dataBranch">Branch</label>
-                    <input type="text" id="dataBranch" placeholder="main" value="main">
-                </div>
-                <button class="login-btn" onclick="loginWithGitHub()">Authenticate</button>
             </div>
         </div>
     </div>
-
     <!-- Register Modal -->
     <div id="registerModal" class="login-modal" style="display: none;">
         <div class="login-container">
@@ -845,14 +839,12 @@
                     </select>
                 </div>
                 <button class="login-btn" onclick="register()">Create Account</button>
-                
                 <div class="register-link">
                     <p>Already have an account? <a href="#" onclick="showLoginForm()">Sign in here</a></p>
                 </div>
             </div>
         </div>
     </div>
-
     <!-- Change Password Modal -->
     <div id="changePasswordModal" class="login-modal" style="display: none;">
         <div class="login-container">
@@ -892,7 +884,6 @@
             </div>
         </div>
     </div>
-
     <!-- Error Reporting Modal -->
     <div id="errorModal" class="error-modal">
         <div class="error-container">
@@ -953,11 +944,9 @@
                     <img id="screenshotPreview" class="screenshot-preview" alt="Screenshot preview">
                 </div>
                 <button class="error-submit-btn" onclick="submitErrorReport()">Submit Report</button>
-                
                 <button type="button" class="toggle-error-list" onclick="toggleErrorList()">
                     <i class="fas fa-list"></i> View Previously Reported Issues
                 </button>
-                
                 <div class="error-list-container" id="errorListContainer">
                     <div class="error-list-header">
                         <div class="error-list-title">Your Reported Issues</div>
@@ -970,7 +959,6 @@
             </div>
         </div>
     </div>
-
     <!-- Admin Error Dashboard Modal -->
     <div id="errorDashboardModal" class="error-dashboard-modal">
         <div class="error-dashboard-container">
@@ -980,7 +968,6 @@
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            
             <div class="dashboard-filters">
                 <div class="dashboard-filter-group">
                     <label for="filterStatus">Status</label>
@@ -1019,18 +1006,15 @@
                     </select>
                 </div>
             </div>
-            
             <div class="error-dashboard-list" id="errorDashboardList">
                 <!-- Error reports will be populated here -->
             </div>
         </div>
     </div>
-
     <!-- Floating Error Report Button -->
     <button class="error-report-button" id="errorReportButton" onclick="openErrorModal()">
         <i class="fas fa-bug"></i>
     </button>
-
     <div class="app-container" id="mainApp" style="display: none;">
         <header>
             <img src="logo/logo.jpg" onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40?text=LOGO';" alt="Apt Engineering Logo" class="logo" id="companyLogo">
@@ -1045,7 +1029,6 @@
                 <button class="logout-btn" onclick="showChangePasswordModal()" style="margin-left: 10px;">
                     <i class="fas fa-key"></i> Change Password
                 </button>
-                
                 <!-- Admin Error Indicator -->
                 <div class="admin-error-indicator" id="adminErrorIndicator" style="display: none;">
                     <button class="view-errors-btn" onclick="openErrorDashboard()">
@@ -1055,7 +1038,6 @@
                 </div>
             </div>
         </header>
-
         <!-- Logo Upload Section -->
         <div class="logo-upload-container" id="logoUploadContainer" style="display: none;">
             <div class="logo-upload-instructions">
@@ -1065,563 +1047,369 @@
             <div class="logo-upload-actions">
                 <input type="file" id="logoFileInput" accept="image/*" style="display: none;">
                 <button class="logo-btn logo-primary" onclick="document.getElementById('logoFileInput').click()">Choose Logo</button>
-                <button class="logo-btn logo-secondary" onclick="uploadLogo()">Upload</button>
+                <button class="logo-btn logo-secondary" onclick="resetLogo()">Reset to Default</button>
+                <span id="logoFileName">No file selected</span>
             </div>
         </div>
-
+        <!-- Module Selector -->
         <div class="module-selector" id="moduleSelector">
             <div class="module-card" onclick="loadModule('project-board')">
-                <div class="module-icon"><i class="fas fa-project-diagram"></i></div>
+                <div class="module-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
                 <h3 class="module-title">Project Board</h3>
-                <p class="module-description">Manage and track all engineering projects with detailed timelines, resources, and progress indicators.</p>
+                <p class="module-description">Manage projects, tasks, and team assignments with visual boards and timelines.</p>
             </div>
-            
             <div class="module-card" onclick="loadModule('kpi-monitor')">
-                <div class="module-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="module-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
                 <h3 class="module-title">KPI Monitor</h3>
-                <p class="module-description">Track key performance indicators across departments and projects with real-time analytics.</p>
+                <p class="module-description">Track key performance indicators and generate reports for management.</p>
             </div>
-            
             <div class="module-card" onclick="loadModule('payroll-manager')">
-                <div class="module-icon"><i class="fas fa-money-check-alt"></i></div>
+                <div class="module-icon">
+                    <i class="fas fa-money-check-alt"></i>
+                </div>
                 <h3 class="module-title">Payroll Manager</h3>
-                <p class="module-description">Handle employee payroll, timesheets, and compensation management with automated calculations.</p>
+                <p class="module-description">Process payroll, manage timesheets, and handle employee compensation.</p>
             </div>
-            
             <div class="module-card" onclick="loadModule('work-manager')">
-                <div class="module-icon"><i class="fas fa-tasks"></i></div>
+                <div class="module-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
                 <h3 class="module-title">Work Manager</h3>
-                <p class="module-description">Assign and monitor work tasks, track completion status, and manage team workloads.</p>
+                <p class="module-description">Organize daily work, assign tasks, and track progress across teams.</p>
             </div>
         </div>
-
-        <div class="module-content" id="moduleContent">
-            <button class="back-button" onclick="showModuleSelector()">
-                <i class="fas fa-arrow-left"></i> Back to Modules
-            </button>
-            <div class="iframe-container">
-                <iframe id="moduleIframe" class="module-iframe" src="" frameborder="0"></iframe>
-            </div>
+        <!-- Module Content Area -->
+        <div id="moduleContent">
+            <!-- Module content will be loaded here -->
         </div>
     </div>
-
     <!-- Notification -->
     <div class="notification" id="notification"></div>
-
     <script>
-        // Global variables
+        // User management and authentication
         let currentUser = null;
-        let githubToken = null;
-        let githubRepo = null;
-        let githubBranch = null;
-        let usersData = [];
-        let errorReports = [];
-        let companyLogo = null;
-
-        // DOM elements
-        const loginModal = document.getElementById('loginModal');
-        const registerModal = document.getElementById('registerModal');
-        const changePasswordModal = document.getElementById('changePasswordModal');
-        const mainApp = document.getElementById('mainApp');
-        const moduleSelector = document.getElementById('moduleSelector');
-        const moduleContent = document.getElementById('moduleContent');
-        const moduleIframe = document.getElementById('moduleIframe');
-        const userInfo = document.getElementById('userInfo');
-        const userName = document.getElementById('userName');
-        const userRole = document.getElementById('userRole');
-        const userAvatar = document.getElementById('userAvatar');
-        const companyLogoImg = document.getElementById('companyLogo');
-        const errorModal = document.getElementById('errorModal');
-        const errorDashboardModal = document.getElementById('errorDashboardModal');
-        const adminErrorIndicator = document.getElementById('adminErrorIndicator');
-        const errorCountBadge = document.getElementById('errorCountBadge');
-        const errorReportButton = document.getElementById('errorReportButton');
-        const logoUploadContainer = document.getElementById('logoUploadContainer');
-        const logoFileInput = document.getElementById('logoFileInput');
-
-        // Initialize the application
-        function initApp() {
-            // Check if user is already logged in
-            const savedToken = localStorage.getItem('githubToken');
-            const savedRepo = localStorage.getItem('githubRepo');
-            const savedBranch = localStorage.getItem('githubBranch');
+        let users = JSON.parse(localStorage.getItem('aptUsers')) || [];
+        let errorReports = JSON.parse(localStorage.getItem('aptErrorReports')) || [];
+        
+        // Default admin user if none exists
+        if (users.length === 0) {
+            users = [
+                {
+                    username: 'admin',
+                    password: 'admin123',
+                    fullName: 'System Administrator',
+                    email: 'admin@aptengineering.com',
+                    role: 'admin',
+                    changePasswordRequired: true
+                },
+                {
+                    username: 'manager',
+                    password: 'manager123',
+                    fullName: 'Project Manager',
+                    email: 'manager@aptengineering.com',
+                    role: 'manager',
+                    changePasswordRequired: true
+                },
+                {
+                    username: 'user',
+                    password: 'user123',
+                    fullName: 'Standard User',
+                    email: 'user@aptengineering.com',
+                    role: 'user',
+                    changePasswordRequired: true
+                }
+            ];
+            localStorage.setItem('aptUsers', JSON.stringify(users));
+        }
+        
+        // Check if user is logged in on page load
+        window.addEventListener('DOMContentLoaded', function() {
             const savedUser = localStorage.getItem('currentUser');
-            
-            if (savedToken && savedRepo && savedUser) {
-                githubToken = savedToken;
-                githubRepo = savedRepo;
-                githubBranch = savedBranch || 'main';
+            if (savedUser) {
                 currentUser = JSON.parse(savedUser);
-                
-                // Load data and show main app
-                loadInitialData();
+                showMainApp();
             } else {
-                // Show login modal
-                loginModal.style.display = 'flex';
+                showLoginModal();
             }
             
-            // Set up event listeners
-            setupEventListeners();
+            // Initialize logo upload
+            document.getElementById('logoFileInput').addEventListener('change', handleLogoUpload);
+            
+            // Load saved logo if exists
+            const savedLogo = localStorage.getItem('companyLogo');
+            if (savedLogo) {
+                document.getElementById('companyLogo').src = savedLogo;
+            }
+        });
+        
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('changePasswordModal').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'none';
         }
-
-        // Set up event listeners
-        function setupEventListeners() {
-            // Handle Enter key in login form
-            document.getElementById('githubToken').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    loginWithGitHub();
-                }
-            });
+        
+        function showRegisterForm() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'flex';
+        }
+        
+        function showChangePasswordModal() {
+            document.getElementById('changePasswordModal').style.display = 'flex';
+        }
+        
+        function showMainApp() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('changePasswordModal').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
             
-            // Handle Enter key in register form
-            document.getElementById('regPassword').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    register();
-                }
-            });
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.fullName;
+            document.getElementById('userRole').textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+            document.getElementById('userAvatar').textContent = currentUser.fullName.charAt(0).toUpperCase();
             
-            // Handle Enter key in change password form
-            document.getElementById('confirmPassword').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    changePassword();
-                }
-            });
+            // Show logo upload for admins
+            if (currentUser.role === 'admin') {
+                document.getElementById('logoUploadContainer').style.display = 'block';
+                document.getElementById('adminErrorIndicator').style.display = 'block';
+                updateErrorCountBadge();
+            }
             
-            // Logo file input change event
-            if (logoFileInput) {
-                logoFileInput.addEventListener('change', handleLogoFileSelect);
+            // Check if password change is required
+            if (currentUser.changePasswordRequired) {
+                showChangePasswordModal();
             }
         }
-
-        // Toggle password visibility
-        function togglePassword(inputId) {
-            const input = document.getElementById(inputId);
-            const toggleButton = input.parentElement.querySelector('.password-toggle');
+        
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
             
-            if (input.type === 'password') {
-                input.type = 'text';
-                toggleButton.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            if (!username || !password) {
+                showNotification('Please enter both username and password', 'error');
+                return;
+            }
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showMainApp();
+                showNotification('Login successful!', 'success');
             } else {
-                input.type = 'password';
-                toggleButton.innerHTML = '<i class="fas fa-eye"></i>';
+                showNotification('Invalid username or password', 'error');
             }
         }
-
-        // Login with GitHub token
-        async function loginWithGitHub() {
-            const token = document.getElementById('githubToken').value.trim();
-            const repo = document.getElementById('githubRepo').value.trim();
-            const branch = document.getElementById('dataBranch').value.trim() || 'main';
+        
+        function register() {
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const fullName = document.getElementById('regFullName').value;
+            const email = document.getElementById('regEmail').value;
+            const role = document.getElementById('regRole').value;
             
-            if (!token || !repo) {
-                showNotification('Please enter both GitHub token and repository', 'error');
+            if (!username || !password || !fullName || !email) {
+                showNotification('Please fill in all fields', 'error');
                 return;
             }
             
-            // Validate token format (starts with ghp_ or github_pat_)
-            if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
-                showNotification('Invalid GitHub token format', 'error');
+            // Check if username already exists
+            if (users.find(u => u.username === username)) {
+                showNotification('Username already exists', 'error');
                 return;
             }
             
-            // Validate repo format (owner/repo)
-            if (!repo.includes('/')) {
-                showNotification('Repository should be in format: owner/repo', 'error');
+            // Create new user
+            const newUser = {
+                username,
+                password,
+                fullName,
+                email,
+                role,
+                changePasswordRequired: true
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('aptUsers', JSON.stringify(users));
+            
+            showNotification('Account created successfully! Please log in.', 'success');
+            showLoginForm();
+        }
+        
+        function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showNotification('Please fill in all password fields', 'error');
                 return;
             }
             
-            try {
-                showNotification('Authenticating...', 'success');
-                
-                // Test the token and repo access
-                const testUrl = `https://api.github.com/repos/${repo}/contents/users.json?ref=${branch}`;
-                const response = await fetch(testUrl, {
-                    headers: {
-                        'Authorization': `token ${token}`,
-                        'Accept': 'application/vnd.github.v3+json'
-                    }
-                });
-                
-                if (response.status === 401 || response.status === 403) {
-                    showNotification('Invalid GitHub token or insufficient permissions', 'error');
-                    return;
-                }
-                
-                if (response.status === 404) {
-                    // Repository or file doesn't exist, but we can create it
-                    showNotification('Repository found. Setting up initial data...', 'success');
-                } else if (!response.ok) {
-                    showNotification('Error accessing repository: ' + response.statusText, 'error');
-                    return;
-                }
-                
-                // Save credentials
-                githubToken = token;
-                githubRepo = repo;
-                githubBranch = branch;
-                localStorage.setItem('githubToken', token);
-                localStorage.setItem('githubRepo', repo);
-                localStorage.setItem('githubBranch', branch);
-                
-                // Load initial data
-                await loadInitialData();
-                
-                showNotification('Authentication successful', 'success');
-                
-            } catch (error) {
-                console.error('Login error:', error);
-                showNotification('Error during authentication: ' + error.message, 'error');
+            // Verify current password
+            if (currentPassword !== currentUser.password) {
+                showNotification('Current password is incorrect', 'error');
+                return;
+            }
+            
+            // Check if new password is different
+            if (currentPassword === newPassword) {
+                showNotification('New password must be different from current password', 'error');
+                return;
+            }
+            
+            // Check if new passwords match
+            if (newPassword !== confirmPassword) {
+                showNotification('New passwords do not match', 'error');
+                return;
+            }
+            
+            // Update password
+            currentUser.password = newPassword;
+            currentUser.changePasswordRequired = false;
+            
+            // Update in users array
+            const userIndex = users.findIndex(u => u.username === currentUser.username);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('aptUsers', JSON.stringify(users));
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+            
+            document.getElementById('changePasswordModal').style.display = 'none';
+            showNotification('Password updated successfully!', 'success');
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showLoginModal();
+            showNotification('You have been logged out', 'success');
+        }
+        
+        function togglePassword(fieldId) {
+            const passwordField = document.getElementById(fieldId);
+            const toggleIcon = passwordField.nextElementSibling.querySelector('i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.className = 'fas fa-eye';
             }
         }
-
-        // Load initial data from GitHub
-        async function loadInitialData() {
-            try {
-                showNotification('Loading data...', 'success');
-                
-                // Load users data
-                await loadUsersData();
-                
-                // Load error reports
-                await loadErrorReports();
-                
-                // Load company logo
-                await loadCompanyLogo();
-                
-                // Show main application
-                loginModal.style.display = 'none';
-                mainApp.style.display = 'block';
-                
-                // Update UI with user info
-                updateUserInterface();
-                
-            } catch (error) {
-                console.error('Error loading initial data:', error);
-                showNotification('Error loading data: ' + error.message, 'error');
+        
+        // Logo management
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.match('image.*')) {
+                showNotification('Please select an image file (JPG, PNG, GIF)', 'error');
+                return;
             }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const logoUrl = e.target.result;
+                document.getElementById('companyLogo').src = logoUrl;
+                document.getElementById('logoFileName').textContent = file.name;
+                localStorage.setItem('companyLogo', logoUrl);
+                showNotification('Logo updated successfully!', 'success');
+            };
+            reader.readAsDataURL(file);
         }
-
-        // Load users data from GitHub
-        async function loadUsersData() {
-            try {
-                const url = `https://api.github.com/repos/${githubRepo}/contents/users.json?ref=${githubBranch}`;
-                const response = await fetch(url, {
-                    headers: {
-                        'Authorization': `token ${githubToken}`,
-                        'Accept': 'application/vnd.github.v3+json'
-                    }
-                });
-                
-                if (response.status === 404) {
-                    // File doesn't exist, create initial users data
-                    usersData = [];
-                    await saveUsersData();
-                    return;
-                }
-                
-                if (!response.ok) {
-                    throw new Error(`Failed to load users: ${response.status} ${response.statusText}`);
-                }
-                
-                const data = await response.json();
-                const content = atob(data.content);
-                usersData = JSON.parse(content);
-                
-            } catch (error) {
-                console.error('Error loading users:', error);
-                throw error;
-            }
+        
+        function resetLogo() {
+            const defaultLogo = 'https://via.placeholder.com/120x40?text=LOGO';
+            document.getElementById('companyLogo').src = defaultLogo;
+            document.getElementById('logoFileName').textContent = 'No file selected';
+            localStorage.removeItem('companyLogo');
+            showNotification('Logo reset to default', 'success');
         }
-
-        // Save users data to GitHub
-        async function saveUsersData() {
-            try {
-                // Get the current SHA of the file if it exists
-                let sha = null;
-                try {
-                    const url = `https://api.github.com/repos/${githubRepo}/contents/users.json?ref=${githubBranch}`;
-                    const response = await fetch(url, {
-                        headers: {
-                            'Authorization': `token ${githubToken}`,
-                            'Accept': 'application/vnd.github.v3+json'
-                        }
-                    });
-                    
-                    if (response.ok) {
-                        const data = await response.json();
-                        sha = data.sha;
-                    }
-                } catch (e) {
-                    // File doesn't exist, SHA remains null
-                }
-                
-                // Prepare the content
-                const content = JSON.stringify(usersData, null, 2);
-                const encodedContent = btoa(unescape(encodeURIComponent(content)));
-                
-                // Create the request body
-                const body = {
-                    message: 'Update users data',
-                    content: encodedContent,
-                    branch: githubBranch
-                };
-                
-                if (sha) {
-                    body.sha = sha;
-                }
-                
-                // Save the file
-                const url = `https://api.github.com/repos/${githubRepo}/contents/users.json`;
-                const response = await fetch(url, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `token ${githubToken}`,
-                        'Accept': 'application/vnd.github.v3+json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(body)
-                });
-                
-                if (!response.ok) {
-                    throw new Error(`Failed to save users: ${response.status} ${response.statusText}`);
-                }
-                
-                return true;
-            } catch (error) {
-                console.error('Error saving users:', error);
-                throw error;
-            }
-        }
-
-        // Load error reports from GitHub
-        async function loadErrorReports() {
-            try {
-                const url = `https://api.github.com/repos/${githubRepo}/contents/error-reports.json?ref=${githubBranch}`;
-                const response = await fetch(url, {
-                    headers: {
-                        'Authorization': `token ${githubToken}`,
-                        'Accept': 'application/vnd.github.v3+json'
-                    }
-                });
-                
-                if (response.status === 404) {
-                    // File doesn't exist, create initial error reports data
-                    errorReports = [];
-                    await saveErrorReports();
-                    return;
-                }
-                
-                if (!response.ok) {
-                    throw new Error(`Failed to load error reports: ${response.status} ${response.statusText}`);
-                }
-                
-                const data = await response.json();
-                const content = atob(data.content);
-                errorReports = JSON.parse(content);
-                
-                // Update error count badge for admins
-                if (currentUser && currentUser.role === 'admin') {
-                    const newErrorCount = errorReports.filter(e => e.status === 'new').length;
-                    errorCountBadge.textContent = newErrorCount;
-                }
-                
-            } catch (error) {
-                console.error('Error loading error reports:', error);
-                throw error;
-            }
-        }
-
-        // Save error reports to GitHub
-        async function saveErrorReports() {
-            try {
-                // Get the current SHA of the file if it exists
-                let sha = null;
-                try {
-                    const url = `https://api.github.com/repos/${githubRepo}/contents/error-reports.json?ref=${githubBranch}`;
-                    const response = await fetch(url, {
-                        headers: {
-                            'Authorization': `token ${githubToken}`,
-                            'Accept': 'application/vnd.github.v3+json'
-                        }
-                    });
-                    
-                    if (response.ok) {
-                        const data = await response.json();
-                        sha = data.sha;
-                    }
-                } catch (e) {
-                    // File doesn't exist, SHA remains null
-                }
-                
-                // Prepare the content
-                const content = JSON.stringify(errorReports, null, 2);
-                const encodedContent = btoa(unescape(encodeURIComponent(content)));
-                
-                // Create the request body
-                const body = {
-                    message: 'Update error reports',
-                    content: encodedContent,
-                    branch: githubBranch
-                };
-                
-                if (sha) {
-                    body.sha = sha;
-                }
-                
-                // Save the file
-                const url = `https://api.github.com/repos/${githubRepo}/contents/error-reports.json`;
-                const response = await fetch(url, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `token ${githubToken}`,
-                        'Accept': 'application/vnd.github.v3+json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(body)
-                });
-                
-                if (!response.ok) {
-                    throw new Error(`Failed to save error reports: ${response.status} ${response.statusText}`);
-                }
-                
-                return true;
-            } catch (error) {
-                console.error('Error saving error reports:', error);
-                throw error;
-            }
-        }
-
-        // Load company logo from GitHub
-        async function loadCompanyLogo() {
-            try {
-                const url = `https://api.github.com/repos/${githubRepo}/contents/logo/logo.jpg?ref=${githubBranch}`;
-                const response = await fetch(url, {
-                    headers: {
-                        'Authorization': `token ${githubToken}`,
-                        'Accept': 'application/vnd.github.v3+json'
-                    }
-                });
-                
-                if (response.status === 404) {
-                    // Logo doesn't exist, use placeholder
-                    companyLogo = null;
-                    return;
-                }
-                
-                if (!response.ok) {
-                    throw new Error(`Failed to load logo: ${response.status} ${response.statusText}`);
-                }
-                
-                const data = await response.json();
-                companyLogo = data.download_url;
-                companyLogoImg.src = companyLogo;
-                
-            } catch (error) {
-                console.error('Error loading logo:', error);
-                // Continue without logo
-            }
-        }
-
-        // Update user interface based on current user
-        function updateUserInterface() {
-            if (currentUser) {
-                userName.textContent = currentUser.username;
-                userRole.textContent = currentUser.role;
-                userAvatar.textContent = currentUser.username.charAt(0).toUpperCase();
-                
-                // Show admin features if user is admin
-                if (currentUser.role === 'admin') {
-                    adminErrorIndicator.style.display = 'block';
-                    logoUploadContainer.style.display = 'block';
-                    
-                    // Update error count badge
-                    const newErrorCount = errorReports.filter(e => e.status === 'new').length;
-                    errorCountBadge.textContent = newErrorCount;
-                }
-                
-                // Show error report button for all users
-                errorReportButton.style.display = 'flex';
-            }
-        }
-
-        // Load a module - FIXED: Use correct module filenames
+        
+        // Module loading - UPDATED with correct file mappings
         function loadModule(moduleName) {
-            // Hide module selector and show module content
-            moduleSelector.style.display = 'none';
-            moduleContent.style.display = 'block';
-            moduleContent.classList.add('active');
+            const moduleContent = document.getElementById('moduleContent');
             
-            // Load the module in the iframe - FIXED: Use correct filename format
+            // Clear previous content
+            moduleContent.innerHTML = '';
+            
+            // Create back button
+            const backButton = document.createElement('button');
+            backButton.className = 'back-button';
+            backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Modules';
+            backButton.onclick = function() {
+                moduleContent.innerHTML = '';
+                document.getElementById('moduleSelector').style.display = 'grid';
+            };
+            moduleContent.appendChild(backButton);
+            
+            // Hide module selector
+            document.getElementById('moduleSelector').style.display = 'none';
+            
+            // Create loading message
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'module-loading';
+            loadingDiv.innerHTML = `
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                <p>Loading ${moduleName.replace('-', ' ')}...</p>
+            `;
+            moduleContent.appendChild(loadingDiv);
+            
+            // Define module file mappings
             const moduleFileMap = {
-                'project-board': 'apt-project-board.html',
-                'kpi-monitor': 'apt-kpi-monitor.html',
-                'payroll-manager': 'apt-payroll-manager.html',
-                'work-manager': 'apt-work-manager.html'
+                'project-board': 'project-board.html',
+                'kpi-monitor': 'kpi-monitor.html',
+                'payroll-manager': 'apt-payroll-manager.html', // Corrected filename
+                'work-manager': 'apt-work-manager.html' // Corrected filename
             };
             
-            moduleIframe.src = moduleFileMap[moduleName] || `${moduleName}.html`;
+            // Get the correct filename
+            const filename = moduleFileMap[moduleName] || `${moduleName}.html`;
             
-            // Show loading state
-            moduleIframe.onload = function() {
-                // Module loaded successfully
-            };
-            
-            moduleIframe.onerror = function() {
-                // Handle module loading error
-                moduleIframe.srcdoc = `
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <style>
-                            body { 
-                                font-family: Arial, sans-serif; 
-                                display: flex; 
-                                justify-content: center; 
-                                align-items: center; 
-                                height: 100vh; 
-                                background: #f7f9fc;
-                                color: #333;
-                            }
-                            .error-content { 
-                                text-align: center; 
-                                padding: 20px;
-                            }
-                            .error-icon {
-                                font-size: 3rem;
-                                color: #e74c3c;
-                                margin-bottom: 15px;
-                            }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="error-content">
-                            <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
-                            <h2>Module Not Available</h2>
-                            <p>The ${moduleName} module could not be loaded. Please try again later.</p>
-                            <button onclick="window.parent.showModuleSelector()" style="
-                                background: #1a3b5d;
-                                color: white;
-                                border: none;
-                                padding: 10px 20px;
-                                border-radius: 5px;
-                                cursor: pointer;
-                                margin-top: 15px;
-                            ">Return to Modules</button>
+            // Simulate module loading
+            setTimeout(() => {
+                loadingDiv.remove();
+                
+                // Create iframe for module content
+                const iframeContainer = document.createElement('div');
+                iframeContainer.className = 'iframe-container';
+                
+                const iframe = document.createElement('iframe');
+                iframe.className = 'module-iframe';
+                iframe.src = filename;
+                iframe.onload = function() {
+                    showNotification(`${moduleName.replace('-', ' ')} loaded successfully`, 'success');
+                };
+                iframe.onerror = function() {
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'module-error';
+                    errorDiv.innerHTML = `
+                        <div class="error-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
                         </div>
-                    </body>
-                    </html>
-                `;
-            };
+                        <h3>Module Not Available</h3>
+                        <p>The ${moduleName.replace('-', ' ')} module is currently unavailable.</p>
+                        <p>Please try again later or contact support if the problem persists.</p>
+                    `;
+                    iframeContainer.innerHTML = '';
+                    iframeContainer.appendChild(errorDiv);
+                };
+                
+                iframeContainer.appendChild(iframe);
+                moduleContent.appendChild(iframeContainer);
+            }, 1500);
         }
-
-        // Show module selector
-        function showModuleSelector() {
-            moduleContent.style.display = 'none';
-            moduleSelector.style.display = 'grid';
-            moduleIframe.src = '';
-        }
-
-        // Show notification
+        
+        // Notification system
         function showNotification(message, type) {
             const notification = document.getElementById('notification');
             notification.textContent = message;
@@ -1632,186 +1420,17 @@
                 notification.style.display = 'none';
             }, 3000);
         }
-
-        // Logout
-        function logout() {
-            localStorage.removeItem('githubToken');
-            localStorage.removeItem('githubRepo');
-            localStorage.removeItem('githubBranch');
-            localStorage.removeItem('currentUser');
-            
-            // Reset state
-            currentUser = null;
-            githubToken = null;
-            githubRepo = null;
-            githubBranch = null;
-            usersData = [];
-            errorReports = [];
-            
-            // Show login modal
-            loginModal.style.display = 'flex';
-            mainApp.style.display = 'none';
-            errorReportButton.style.display = 'none';
-            
-            // Clear form fields
-            document.getElementById('githubToken').value = '';
-        }
-
-        // Handle logo file selection
-        function handleLogoFileSelect(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            
-            // Check if file is an image
-            if (!file.type.match('image.*')) {
-                showNotification('Please select an image file', 'error');
-                return;
-            }
-            
-            // Preview the image
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                companyLogoImg.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // Upload logo to GitHub
-        async function uploadLogo() {
-            const file = logoFileInput.files[0];
-            if (!file) {
-                showNotification('Please select a logo file first', 'error');
-                return;
-            }
-            
-            try {
-                showNotification('Uploading logo...', 'success');
-                
-                // Read file as base64
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                
-                reader.onload = async function() {
-                    const base64 = reader.result.split(',')[1];
-                    
-                    // Check if logo directory exists, create if not
-                    let dirSha = null;
-                    try {
-                        const dirCheckUrl = `https://api.github.com/repos/${githubRepo}/contents/logo?ref=${githubBranch}`;
-                        const dirResponse = await fetch(dirCheckUrl, {
-                            headers: {
-                                'Authorization': `token ${githubToken}`,
-                                'Accept': 'application/vnd.github.v3+json'
-                            }
-                        });
-                        
-                        if (dirResponse.status !== 200) {
-                            // Create logo directory
-                            const createDirBody = {
-                                message: 'Create logo directory',
-                                content: '', // Empty content for directory
-                                branch: githubBranch
-                            };
-                            
-                            const createDirResponse = await fetch(`https://api.github.com/repos/${githubRepo}/contents/logo`, {
-                                method: 'PUT',
-                                headers: {
-                                    'Authorization': `token ${githubToken}`,
-                                    'Accept': 'application/vnd.github.v3+json',
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify(createDirBody)
-                            });
-                            
-                            if (!createDirResponse.ok) {
-                                throw new Error('Failed to create logo directory');
-                            }
-                        }
-                    } catch (error) {
-                        console.error('Error creating logo directory:', error);
-                    }
-                    
-                    // Upload logo file
-                    const url = `https://api.github.com/repos/${githubRepo}/contents/logo/logo.jpg?ref=${githubBranch}`;
-                    
-                    // Check if logo already exists to get its SHA
-                    let sha = null;
-                    try {
-                        const checkResponse = await fetch(url, {
-                            headers: {
-                                'Authorization': `token ${githubToken}`,
-                                'Accept': 'application/vnd.github.v3+json'
-                            }
-                        });
-                        
-                        if (checkResponse.ok) {
-                            const data = await checkResponse.json();
-                            sha = data.sha;
-                        }
-                    } catch (e) {
-                        // Logo doesn't exist yet
-                    }
-                    
-                    const body = {
-                        message: 'Upload company logo',
-                        content: base64,
-                        branch: githubBranch
-                    };
-                    
-                    if (sha) {
-                        body.sha = sha;
-                    }
-                    
-                    const response = await fetch(url, {
-                        method: 'PUT',
-                        headers: {
-                            'Authorization': `token ${githubToken}`,
-                            'Accept': 'application/vnd.github.v3+json',
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(body)
-                    });
-                    
-                    if (!response.ok) {
-                        throw new Error(`Failed to upload logo: ${response.status} ${response.statusText}`);
-                    }
-                    
-                    showNotification('Logo uploaded successfully', 'success');
-                    
-                    // Update logo in UI
-                    const data = await response.json();
-                    companyLogo = data.content.download_url;
-                    companyLogoImg.src = companyLogo + '?t=' + new Date().getTime(); // Cache busting
-                };
-                
-            } catch (error) {
-                console.error('Error uploading logo:', error);
-                showNotification('Error uploading logo: ' + error.message, 'error');
-            }
-        }
-
-        // Open error modal
+        
+        // Error reporting system
         function openErrorModal() {
-            errorModal.style.display = 'flex';
+            document.getElementById('errorModal').style.display = 'flex';
         }
-
-        // Close error modal
+        
         function closeErrorModal() {
-            errorModal.style.display = 'none';
+            document.getElementById('errorModal').style.display = 'none';
             document.getElementById('errorListContainer').style.display = 'none';
-            
-            // Reset form
-            document.getElementById('errorModule').value = '';
-            document.getElementById('errorCategory').value = '';
-            document.getElementById('errorSeverity').value = '';
-            document.getElementById('errorTitle').value = '';
-            document.getElementById('errorDescription').value = '';
-            document.getElementById('errorScreenshot').value = '';
-            document.getElementById('screenshotPreview').style.display = 'none';
-            document.getElementById('screenshotPreview').src = '';
         }
-
-        // Toggle error list
+        
         function toggleErrorList() {
             const errorListContainer = document.getElementById('errorListContainer');
             if (errorListContainer.style.display === 'block') {
@@ -1821,12 +1440,9 @@
                 loadUserErrorReports();
             }
         }
-
-        // Load user's error reports
+        
         function loadUserErrorReports() {
             const errorList = document.getElementById('errorList');
-            errorList.innerHTML = '';
-            
             const userErrors = errorReports.filter(error => error.reportedBy === currentUser.username);
             
             if (userErrors.length === 0) {
@@ -1834,269 +1450,177 @@
                 return;
             }
             
-            userErrors.forEach(error => {
-                const errorItem = document.createElement('div');
-                errorItem.className = 'error-item';
-                
-                errorItem.innerHTML = `
+            errorList.innerHTML = userErrors.map(error => `
+                <div class="error-item">
                     <div class="error-item-header">
                         <div class="error-module">${error.module}</div>
                         <div class="error-date">${new Date(error.date).toLocaleDateString()}</div>
                     </div>
                     <div class="error-category">${error.category}</div>
                     <div class="error-description">${error.title}</div>
-                    <div class="error-status status-${error.status}">Status: ${error.status}</div>
-                `;
-                
-                errorList.appendChild(errorItem);
-            });
+                    <div class="error-status ${error.status}">Status: ${error.status}</div>
+                </div>
+            `).join('');
         }
-
-        // Preview screenshot
+        
         function previewScreenshot() {
             const fileInput = document.getElementById('errorScreenshot');
             const preview = document.getElementById('screenshotPreview');
             
             if (fileInput.files && fileInput.files[0]) {
                 const reader = new FileReader();
-                
                 reader.onload = function(e) {
                     preview.src = e.target.result;
                     preview.style.display = 'block';
-                }
-                
+                };
                 reader.readAsDataURL(fileInput.files[0]);
             }
         }
-
-        // Capture screenshot of current screen
+        
         function captureScreenshot() {
-            // For security reasons, we can't directly capture the screen from the browser
-            // Instead, we'll use a library like html2canvas if needed
-            showNotification('Screenshot capture requires additional setup. Please use the file upload option.', 'error');
+            // This would typically use a screenshot library
+            // For this demo, we'll just show a message
+            showNotification('Screenshot capture would be implemented with a proper library', 'success');
         }
-
-        // Submit error report
-        async function submitErrorReport() {
+        
+        function submitErrorReport() {
             const module = document.getElementById('errorModule').value;
             const category = document.getElementById('errorCategory').value;
             const severity = document.getElementById('errorSeverity').value;
             const title = document.getElementById('errorTitle').value;
             const description = document.getElementById('errorDescription').value;
-            const screenshotFile = document.getElementById('errorScreenshot').files[0];
             
             if (!module || !category || !severity || !title || !description) {
                 showNotification('Please fill in all required fields', 'error');
                 return;
             }
             
-            try {
-                // Create error report object
-                const errorReport = {
-                    id: Date.now().toString(),
-                    module,
-                    category,
-                    severity,
-                    title,
-                    description,
-                    status: 'new',
-                    reportedBy: currentUser.username,
-                    date: new Date().toISOString()
-                };
-                
-                // Handle screenshot if provided
-                if (screenshotFile) {
-                    // In a real implementation, we would upload the image to GitHub
-                    // For now, we'll just store a reference
-                    errorReport.screenshot = `screenshot-${errorReport.id}.jpg`;
-                }
-                
-                // Add to error reports
-                errorReports.push(errorReport);
-                
-                // Save to GitHub
-                await saveErrorReports();
-                
-                showNotification('Error report submitted successfully', 'success');
-                closeErrorModal();
-                
-            } catch (error) {
-                console.error('Error submitting report:', error);
-                showNotification('Error submitting report: ' + error.message, 'error');
+            const newError = {
+                id: Date.now().toString(),
+                module,
+                category,
+                severity,
+                title,
+                description,
+                reportedBy: currentUser.username,
+                date: new Date().toISOString(),
+                status: 'new',
+                screenshot: document.getElementById('screenshotPreview').src || null
+            };
+            
+            errorReports.push(newError);
+            localStorage.setItem('aptErrorReports', JSON.stringify(errorReports));
+            
+            // Reset form
+            document.getElementById('errorModule').value = '';
+            document.getElementById('errorCategory').value = '';
+            document.getElementById('errorSeverity').value = '';
+            document.getElementById('errorTitle').value = '';
+            document.getElementById('errorDescription').value = '';
+            document.getElementById('errorScreenshot').value = '';
+            document.getElementById('screenshotPreview').style.display = 'none';
+            
+            closeErrorModal();
+            showNotification('Issue reported successfully!', 'success');
+            
+            // Update error count badge for admins
+            if (currentUser.role === 'admin') {
+                updateErrorCountBadge();
             }
         }
-
-        // Open error dashboard (for admins)
+        
+        // Admin error dashboard
         function openErrorDashboard() {
-            errorDashboardModal.style.display = 'flex';
+            document.getElementById('errorDashboardModal').style.display = 'flex';
             loadErrorDashboard();
         }
-
-        // Close error dashboard
+        
         function closeErrorDashboard() {
-            errorDashboardModal.style.display = 'none';
+            document.getElementById('errorDashboardModal').style.display = 'none';
         }
-
-        // Load error dashboard
-        async function loadErrorDashboard() {
+        
+        function loadErrorDashboard() {
             const dashboardList = document.getElementById('errorDashboardList');
-            dashboardList.innerHTML = '';
-            
-            // Get filter values
-            const statusFilter = document.getElementById('filterStatus').value;
-            const moduleFilter = document.getElementById('filterModule').value;
-            const severityFilter = document.getElementById('filterSeverity').value;
-            const userFilter = document.getElementById('filterUser').value;
+            const filterStatus = document.getElementById('filterStatus').value;
+            const filterModule = document.getElementById('filterModule').value;
+            const filterSeverity = document.getElementById('filterSeverity').value;
+            const filterUser = document.getElementById('filterUser').value;
             
             // Filter error reports
-            let filteredReports = [...errorReports];
+            let filteredErrors = errorReports;
             
-            if (statusFilter !== 'all') {
-                filteredReports = filteredReports.filter(error => error.status === statusFilter);
+            if (filterStatus !== 'all') {
+                filteredErrors = filteredErrors.filter(error => error.status === filterStatus);
             }
             
-            if (moduleFilter !== 'all') {
-                filteredReports = filteredReports.filter(error => error.module === moduleFilter);
+            if (filterModule !== 'all') {
+                filteredErrors = filteredErrors.filter(error => error.module === filterModule);
             }
             
-            if (severityFilter !== 'all') {
-                filteredReports = filteredReports.filter(error => error.severity === severityFilter);
+            if (filterSeverity !== 'all') {
+                filteredErrors = filteredErrors.filter(error => error.severity === filterSeverity);
             }
             
-            if (userFilter !== 'all') {
-                filteredReports = filteredReports.filter(error => error.reportedBy === userFilter);
+            if (filterUser !== 'all') {
+                filteredErrors = filteredErrors.filter(error => error.reportedBy === filterUser);
             }
             
-            // Sort by date (newest first)
-            filteredReports.sort((a, b) => new Date(b.date) - new Date(a.date));
+            // Populate user filter
+            const userFilter = document.getElementById('filterUser');
+            const uniqueUsers = [...new Set(errorReports.map(error => error.reportedBy))];
+            userFilter.innerHTML = '<option value="all">All Users</option>';
+            uniqueUsers.forEach(user => {
+                userFilter.innerHTML += `<option value="${user}">${user}</option>`;
+            });
             
-            // Display error reports
-            if (filteredReports.length === 0) {
-                dashboardList.innerHTML = '<p>No error reports found with the current filters.</p>';
+            if (filteredErrors.length === 0) {
+                dashboardList.innerHTML = '<p>No error reports match the selected filters.</p>';
                 return;
             }
             
-            filteredReports.forEach(error => {
-                const errorItem = document.createElement('div');
-                errorItem.className = `dashboard-error-item ${error.status}`;
-                
-                errorItem.innerHTML = `
+            dashboardList.innerHTML = filteredErrors.map(error => `
+                <div class="dashboard-error-item ${error.status}">
                     <div class="dashboard-error-header">
                         <div class="dashboard-error-title">${error.title}</div>
-                        <div class="dashboard-error-actions">
-                            <button class="status-btn ${error.status}" onclick="updateErrorStatus('${error.id}', 'new')" ${error.status === 'new' ? 'disabled' : ''}>New</button>
-                            <button class="status-btn ${error.status}" onclick="updateErrorStatus('${error.id}', 'in-progress')" ${error.status === 'in-progress' ? 'disabled' : ''}>In Progress</button>
-                            <button class="status-btn ${error.status}" onclick="updateErrorStatus('${error.id}', 'resolved')" ${error.status === 'resolved' ? 'disabled' : ''}>Resolved</button>
-                        </div>
+                        <div class="error-date">${new Date(error.date).toLocaleDateString()}</div>
                     </div>
                     <div class="dashboard-error-meta">
                         <span>Module: ${error.module}</span>
                         <span>Category: ${error.category}</span>
                         <span>Severity: ${error.severity}</span>
                         <span>Reported by: ${error.reportedBy}</span>
-                        <span>Date: ${new Date(error.date).toLocaleDateString()}</span>
                     </div>
                     <div class="dashboard-error-description">${error.description}</div>
-                `;
-                
-                dashboardList.appendChild(errorItem);
-            });
-            
-            // Populate user filter
-            await populateUserFilter();
+                    <div class="dashboard-error-actions">
+                        <button class="status-btn ${error.status}" onclick="updateErrorStatus('${error.id}', 'new')">New</button>
+                        <button class="status-btn ${error.status}" onclick="updateErrorStatus('${error.id}', 'in-progress')">In Progress</button>
+                        <button class="status-btn ${error.status}" onclick="updateErrorStatus('${error.id}', 'resolved')">Resolved</button>
+                    </div>
+                </div>
+            `).join('');
         }
-
-        // Filter error reports
+        
         function filterErrorReports() {
             loadErrorDashboard();
         }
-
-        // Populate user filter
-        async function populateUserFilter() {
-            const userFilter = document.getElementById('filterUser');
-            
-            // Clear existing options except "All Users"
-            while (userFilter.options.length > 1) {
-                userFilter.remove(1);
-            }
-            
-            // Get unique users from error reports
-            const users = [...new Set(errorReports.map(error => error.reportedBy))];
-            
-            // Add users to filter
-            users.forEach(user => {
-                const option = document.createElement('option');
-                option.value = user;
-                option.textContent = user;
-                userFilter.appendChild(option);
-            });
-        }
-
-        // Update error status
-        async function updateErrorStatus(errorId, newStatus) {
-            try {
-                // Find the error report
-                const errorIndex = errorReports.findIndex(error => error.id === errorId);
-                
-                if (errorIndex === -1) {
-                    showNotification('Error report not found', 'error');
-                    return;
-                }
-                
-                // Update status
+        
+        function updateErrorStatus(errorId, newStatus) {
+            const errorIndex = errorReports.findIndex(error => error.id === errorId);
+            if (errorIndex !== -1) {
                 errorReports[errorIndex].status = newStatus;
-                
-                // Save to GitHub
-                await saveErrorReports();
-                
-                // Reload dashboard
+                localStorage.setItem('aptErrorReports', JSON.stringify(errorReports));
                 loadErrorDashboard();
-                
-                // Update error count badge
-                const newErrorCount = errorReports.filter(e => e.status === 'new').length;
-                errorCountBadge.textContent = newErrorCount;
-                
+                updateErrorCountBadge();
                 showNotification(`Error status updated to ${newStatus}`, 'success');
-                
-            } catch (error) {
-                console.error('Error updating status:', error);
-                showNotification('Error updating status: ' + error.message, 'error');
             }
         }
-
-        // Show login form
-        function showLoginForm() {
-            registerModal.style.display = 'none';
-            loginModal.style.display = 'flex';
+        
+        function updateErrorCountBadge() {
+            if (currentUser.role === 'admin') {
+                const newErrorCount = errorReports.filter(error => error.status === 'new').length;
+                document.getElementById('errorCountBadge').textContent = newErrorCount;
+            }
         }
-
-        // Show register form
-        function showRegisterForm() {
-            loginModal.style.display = 'none';
-            registerModal.style.display = 'flex';
-        }
-
-        // Register new user
-        async function register() {
-            // This is a placeholder for user registration
-            // In a real implementation, you would validate inputs and create a user account
-            showNotification('User registration requires backend implementation', 'error');
-        }
-
-        // Show change password modal
-        function showChangePasswordModal() {
-            changePasswordModal.style.display = 'flex';
-        }
-
-        // Change password
-        async function changePassword() {
-            // This is a placeholder for password change
-            // In a real implementation, you would validate inputs and update the password
-            showNotification('Password change requires backend implementation', 'error');
-        }
-
-        // Initialize the application when the page loads
-        window.onload = initApp;
     </script>
 </body>
 </html>
